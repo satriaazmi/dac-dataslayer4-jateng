@@ -1,0 +1,938 @@
+{
+  "2020": [
+    [
+      "Kabupaten dan Kota"
+    ],
+    [
+      "Jumlah Murid Sekolah Menengah Kejuruan (SMK) di Bawah Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Menurut Status Sekolah dan Kabupaten/Kota di Provinsi Jawa Tengah (Tidak Ada Satuan)"
+    ],
+    [
+      "Negeri",
+      "Swasta",
+      "Jumlah"
+    ],
+    [
+      "2020",
+      "2020",
+      "2020"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "11.122",
+      "31.668",
+      "42.790"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "11.184",
+      "36.009",
+      "47.193"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "12.571",
+      "9.081",
+      "21.652"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "7.203",
+      "10.603",
+      "17.806"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "10.465",
+      "27.822",
+      "38.287"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "6.134",
+      "13.183",
+      "19.317"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "7.185",
+      "6.804",
+      "13.989"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "3.119",
+      "17.513",
+      "20.632"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "10.887",
+      "10.026",
+      "20.913"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "13.807",
+      "15.338",
+      "29.145"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "7.110",
+      "12.842",
+      "19.952"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7.292",
+      "15.003",
+      "22.295"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "7.499",
+      "12.587",
+      "20.086"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "13.220",
+      "14.682",
+      "27.902"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "4.837",
+      "20.616",
+      "25.453"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "6.280",
+      "16.138",
+      "22.418"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "4.478",
+      "6.820",
+      "11.298"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "6.297",
+      "17.285",
+      "23.582"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "3.921",
+      "13.952",
+      "17.873"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "10.093",
+      "11.833",
+      "21.926"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "4.421",
+      "11.787",
+      "16.208"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "10.510",
+      "9.041",
+      "19.551"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "6.523",
+      "7.745",
+      "14.268"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "8.032",
+      "16.967",
+      "24.999"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "4.632",
+      "8.819",
+      "13.451"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "4.757",
+      "14.023",
+      "18.780"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "7.665",
+      "24.347",
+      "32.012"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "12.045",
+      "25.203",
+      "37.248"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "6.929",
+      "33.291",
+      "40.220"
+    ],
+    [
+      "3371 Kota Magelang",
+      "4.151",
+      "4.456",
+      "8.607"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "13.929",
+      "10.162",
+      "24.091"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "4.646",
+      "4.716",
+      "9.362"
+    ],
+    [
+      "3374 Kota Semarang",
+      "16.910",
+      "21.217",
+      "38.127"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "3.982",
+      "4.227",
+      "8.209"
+    ],
+    [
+      "3376 Kota Tegal",
+      "4.213",
+      "5.275",
+      "9.488"
+    ],
+    [
+      "3300 Provinsi Jawa Tengah",
+      "278.049",
+      "521.081",
+      "799.130"
+    ]
+  ],
+  "2021": [
+    [
+      "Kabupaten dan Kota"
+    ],
+    [
+      "Jumlah Murid Sekolah Menengah Kejuruan (SMK) di Bawah Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Menurut Status Sekolah dan Kabupaten/Kota di Provinsi Jawa Tengah (Tidak Ada Satuan)"
+    ],
+    [
+      "Negeri",
+      "Swasta",
+      "Jumlah"
+    ],
+    [
+      "2021",
+      "2021",
+      "2021"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "11.228",
+      "32.072",
+      "43.300"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "11.477",
+      "35.672",
+      "47.149"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "12.594",
+      "9.187",
+      "21.781"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "7.668",
+      "10.230",
+      "17.898"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "10.565",
+      "26.637",
+      "37.202"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "6.391",
+      "12.556",
+      "18.947"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "7.278",
+      "6.466",
+      "13.744"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "3.179",
+      "17.618",
+      "20.797"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "11.510",
+      "9.491",
+      "21.001"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "13.950",
+      "15.142",
+      "29.092"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "7.231",
+      "12.017",
+      "19.248"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7.557",
+      "14.422",
+      "21.979"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "7.555",
+      "12.005",
+      "19.560"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "13.548",
+      "14.485",
+      "28.033"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "4.886",
+      "20.524",
+      "25.410"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "6.311",
+      "15.789",
+      "22.100"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "4.728",
+      "6.849",
+      "11.577"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "6.531",
+      "16.565",
+      "23.096"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "3.944",
+      "13.995",
+      "17.939"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "10.296",
+      "11.571",
+      "21.867"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "4.512",
+      "11.994",
+      "16.506"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "10.962",
+      "9.084",
+      "20.046"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "6.523",
+      "7.816",
+      "14.339"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "8.279",
+      "16.345",
+      "24.624"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "4.678",
+      "9.058",
+      "13.736"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "4.755",
+      "14.498",
+      "19.253"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "7.670",
+      "24.481",
+      "32.151"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "12.393",
+      "25.301",
+      "37.694"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "7.074",
+      "33.461",
+      "40.535"
+    ],
+    [
+      "3371 Kota Magelang",
+      "4.239",
+      "4.189",
+      "8.428"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "14.381",
+      "9.878",
+      "24.259"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "4.776",
+      "4.247",
+      "9.023"
+    ],
+    [
+      "3374 Kota Semarang",
+      "17.027",
+      "20.247",
+      "37.274"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "4.216",
+      "4.273",
+      "8.489"
+    ],
+    [
+      "3376 Kota Tegal",
+      "4.314",
+      "4.939",
+      "9.253"
+    ],
+    [
+      "3300 Provinsi Jawa Tengah",
+      "284.226",
+      "513.104",
+      "797.330"
+    ]
+  ],
+  "2022": [
+    [
+      "Kabupaten dan Kota"
+    ],
+    [
+      "Jumlah Murid Sekolah Menengah Kejuruan (SMK) di Bawah Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Menurut Status Sekolah dan Kabupaten/Kota di Provinsi Jawa Tengah (Tidak Ada Satuan)"
+    ],
+    [
+      "Negeri",
+      "Swasta",
+      "Jumlah"
+    ],
+    [
+      "2022",
+      "2022",
+      "2022"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "11.985",
+      "32.817",
+      "44.802"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "12.221",
+      "37.424",
+      "49.645"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "12.888",
+      "9.170",
+      "22.058"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "9.225",
+      "9.792",
+      "19.017"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "11.080",
+      "27.644",
+      "38.724"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "6.551",
+      "12.130",
+      "18.681"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "7.966",
+      "6.985",
+      "14.951"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "3.562",
+      "19.220",
+      "22.782"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "13.625",
+      "9.087",
+      "22.712"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "14.174",
+      "15.093",
+      "29.267"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "8.236",
+      "11.564",
+      "19.800"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7.959",
+      "14.511",
+      "22.470"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "8.468",
+      "11.914",
+      "20.382"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "14.625",
+      "15.036",
+      "29.661"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "5.630",
+      "21.889",
+      "27.519"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "6.971",
+      "16.128",
+      "23.099"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "5.371",
+      "7.225",
+      "12.596"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "7.288",
+      "16.342",
+      "23.630"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "3.987",
+      "15.461",
+      "19.448"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "10.736",
+      "11.694",
+      "22.430"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "5.483",
+      "12.938",
+      "18.421"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "12.805",
+      "9.624",
+      "22.429"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "7.203",
+      "7.735",
+      "14.938"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "10.467",
+      "16.508",
+      "26.975"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "5.109",
+      "9.081",
+      "14.190"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "4.776",
+      "14.852",
+      "19.628"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "8.431",
+      "26.445",
+      "34.876"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "13.083",
+      "25.595",
+      "38.678"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "7.609",
+      "34.362",
+      "41.971"
+    ],
+    [
+      "3371 Kota Magelang",
+      "5.177",
+      "3.709",
+      "8.886"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "17.108",
+      "9.127",
+      "26.235"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "6.037",
+      "4.017",
+      "10.054"
+    ],
+    [
+      "3374 Kota Semarang",
+      "19.024",
+      "19.215",
+      "38.239"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "4.363",
+      "5.522",
+      "9.885"
+    ],
+    [
+      "3376 Kota Tegal",
+      "4.380",
+      "4.958",
+      "9.338"
+    ],
+    [
+      "3300 Provinsi Jawa Tengah",
+      "313.603",
+      "524.814",
+      "838.417"
+    ]
+  ],
+  "2023": [
+    [
+      "Kabupaten dan Kota"
+    ],
+    [
+      "Jumlah Murid Sekolah Menengah Kejuruan (SMK) di Bawah Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Menurut Status Sekolah dan Kabupaten/Kota di Provinsi Jawa Tengah (Tidak Ada Satuan)"
+    ],
+    [
+      "Negeri",
+      "Swasta",
+      "Jumlah"
+    ],
+    [
+      "2023",
+      "2023",
+      "2023"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "11.386",
+      "31.370",
+      "42.756"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "11.852",
+      "35.423",
+      "47.275"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "12.962",
+      "9.038",
+      "22.000"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "8.277",
+      "9.695",
+      "17.972"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "10.697",
+      "25.619",
+      "36.316"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "6.623",
+      "11.267",
+      "17.890"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "7.727",
+      "6.657",
+      "14.384"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "3.261",
+      "17.684",
+      "20.945"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "12.320",
+      "8.999",
+      "21.319"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "13.853",
+      "14.596",
+      "28.449"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "7.222",
+      "11.791",
+      "19.013"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7.722",
+      "13.259",
+      "20.981"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "7.684",
+      "10.810",
+      "18.494"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "14.098",
+      "13.602",
+      "27.700"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "4.950",
+      "20.797",
+      "25.747"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "6.431",
+      "14.561",
+      "20.992"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "4.826",
+      "6.706",
+      "11.532"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "6.763",
+      "15.844",
+      "22.607"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "3.967",
+      "13.946",
+      "17.913"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "10.303",
+      "11.237",
+      "21.540"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "4.586",
+      "12.551",
+      "17.137"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "11.604",
+      "9.236",
+      "20.840"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "6.769",
+      "7.439",
+      "14.208"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "8.618",
+      "15.480",
+      "24.098"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "4.779",
+      "9.323",
+      "14.102"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "4.716",
+      "15.020",
+      "19.736"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "7.692",
+      "25.063",
+      "32.755"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "12.909",
+      "25.657",
+      "38.566"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "7.106",
+      "32.862",
+      "39.968"
+    ],
+    [
+      "3371 Kota Magelang",
+      "4.417",
+      "3.461",
+      "7.878"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "14.804",
+      "8.440",
+      "23.244"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "4.864",
+      "3.546",
+      "8.410"
+    ],
+    [
+      "3374 Kota Semarang",
+      "17.457",
+      "18.886",
+      "36.343"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "4.388",
+      "3.842",
+      "8.230"
+    ],
+    [
+      "3376 Kota Tegal",
+      "4.389",
+      "4.406",
+      "8.795"
+    ],
+    [
+      "3300 Provinsi Jawa Tengah",
+      "292.022",
+      "498.113",
+      "790.135"
+    ]
+  ]
+}

@@ -1,0 +1,932 @@
+{
+  "2020": [
+    [
+      "Kabupaten / Kota"
+    ],
+    [
+      "[Indikator Strategis] [IPM] Rata-rata Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah (Tahun)"
+    ],
+    [
+      "2020"
+    ],
+    [
+      "3300 PROVINSI JAWA TENGAH",
+      "7,69"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "6,97"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "7,52"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "7,24"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "6,74"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "7,54"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "8,12"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "6,81"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "7,78"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "7,84"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "8,58"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "9,34"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7,33"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "8,56"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "7,65"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "6,91"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "6,83"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "7,16"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "7,44"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "8,75"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "7,68"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "7,71"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "8,02"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "7,24"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "7,45"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "6,87"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "6,91"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "6,42"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "6,98"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "6,21"
+    ],
+    [
+      "3371 Kota Magelang",
+      "10,39"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "10,69"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "10,42"
+    ],
+    [
+      "3374 Kota Semarang",
+      "10,53"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "8,96"
+    ],
+    [
+      "3376 Kota Tegal",
+      "8,51"
+    ]
+  ],
+  "2021": [
+    [
+      "Kabupaten / Kota"
+    ],
+    [
+      "[Indikator Strategis] [IPM] Rata-rata Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah (Tahun)"
+    ],
+    [
+      "2021"
+    ],
+    [
+      "3300 PROVINSI JAWA TENGAH",
+      "7,75"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "7,09"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "7,63"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "7,25"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "6,75"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "7,55"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "8,21"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "6,82"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "7,79"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "7,85"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "8,81"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "9,35"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7,34"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "8,57"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "7,66"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "7,11"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "6,99"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "7,30"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "7,48"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "8,76"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "7,79"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "7,86"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "8,03"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "7,25"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "7,46"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "6,88"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "7,17"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "6,45"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "6,99"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "6,22"
+    ],
+    [
+      "3371 Kota Magelang",
+      "10,62"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "10,90"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "10,66"
+    ],
+    [
+      "3374 Kota Semarang",
+      "10,78"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "9,18"
+    ],
+    [
+      "3376 Kota Tegal",
+      "8,73"
+    ]
+  ],
+  "2022": [
+    [
+      "Kabupaten / Kota"
+    ],
+    [
+      "[Indikator Strategis] [IPM] Rata-rata Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah (Tahun)"
+    ],
+    [
+      "2022"
+    ],
+    [
+      "3300 PROVINSI JAWA TENGAH",
+      "7,93"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "7,18"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "7,78"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "7,33"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "6,84"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "7,85"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "8,32"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "6,88"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "7,81"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "8,08"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "9,09"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "9,62"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7,42"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "8,79"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "7,79"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "7,26"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "7,01"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "7,41"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "7,79"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "9,06"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "8,09"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "8,10"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "8,05"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "7,41"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "7,71"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "6,90"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "7,46"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "6,50"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "7,25"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "6,35"
+    ],
+    [
+      "3371 Kota Magelang",
+      "10,94"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "10,92"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "10,95"
+    ],
+    [
+      "3374 Kota Semarang",
+      "10,80"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "9,20"
+    ],
+    [
+      "3376 Kota Tegal",
+      "9,00"
+    ]
+  ],
+  "2023": [
+    [
+      "Kabupaten / Kota"
+    ],
+    [
+      "[Indikator Strategis] [IPM] Rata-rata Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah (Tahun)"
+    ],
+    [
+      "2023"
+    ],
+    [
+      "3300 PROVINSI JAWA TENGAH",
+      "8,01"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "7,39"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "7,87"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "7,34"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "6,86"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "7,86"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "8,46"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "6,89"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "7,82"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "8,09"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "9,27"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "9,84"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7,67"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "9,02"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "7,87"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "7,28"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "7,08"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "7,72"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "7,80"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "9,34"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "8,26"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "8,27"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "8,07"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "7,50"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "7,73"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "7,07"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "7,47"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "6,55"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "7,34"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "6,40"
+    ],
+    [
+      "3371 Kota Magelang",
+      "11,20"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "11,00"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "11,24"
+    ],
+    [
+      "3374 Kota Semarang",
+      "10,81"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "9,29"
+    ],
+    [
+      "3376 Kota Tegal",
+      "9,24"
+    ]
+  ],
+  "2024": [
+    [
+      "Kabupaten / Kota"
+    ],
+    [
+      "[Indikator Strategis] [IPM] Rata-rata Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah (Tahun)"
+    ],
+    [
+      "2024"
+    ],
+    [
+      "3300 PROVINSI JAWA TENGAH",
+      "8,02"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "7,40"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "7,91"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "7,36"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "6,87"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "7,87"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "8,65"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "6,90"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "7,83"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "8,17"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "9,29"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "10,01"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7,68"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "9,26"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "7,88"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "7,29"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "7,26"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "7,73"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "7,82"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "9,35"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "8,27"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "8,28"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "8,16"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "7,53"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "7,74"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "7,08"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "7,48"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "6,56"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "7,36"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "6,41"
+    ],
+    [
+      "3371 Kota Magelang",
+      "11,43"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "11,25"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "11,48"
+    ],
+    [
+      "3374 Kota Semarang",
+      "11,05"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "9,34"
+    ],
+    [
+      "3376 Kota Tegal",
+      "9,28"
+    ]
+  ],
+  "2025": [
+    [
+      "Kabupaten / Kota"
+    ],
+    [
+      "[Indikator Strategis] [IPM] Rata-rata Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah (Tahun)"
+    ],
+    [
+      "2025"
+    ],
+    [
+      "3300 PROVINSI JAWA TENGAH",
+      "8,15"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "7,65"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "8,10"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "7,37"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "7,10"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "7,89"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "8,74"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "6,91"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "8,04"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "8,41"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "9,30"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "10,02"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "7,85"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "9,27"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "7,89"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "7,51"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "7,45"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "7,89"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "8,09"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "9,51"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "8,28"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "8,29"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "8,17"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "7,61"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "7,97"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "7,35"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "7,50"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "6,69"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "7,37"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "6,61"
+    ],
+    [
+      "3371 Kota Magelang",
+      "11,44"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "11,26"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "11,49"
+    ],
+    [
+      "3374 Kota Semarang",
+      "11,11"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "9,35"
+    ],
+    [
+      "3376 Kota Tegal",
+      "9,29"
+    ]
+  ]
+}

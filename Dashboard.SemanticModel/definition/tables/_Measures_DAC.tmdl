@@ -1,0 +1,508 @@
+table _Measures_DAC
+	lineageTag: 9a7b0756-a71d-4292-b092-720e29cb3a95
+
+	measure KPI1_TPT_Terdidik_Avg = AVERAGE(Fact_Panel_Jateng[Y1_TPT_Terdidik])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 740e4d5e-e92b-44c2-9d07-b30acfaa58bd
+
+	measure KPI1_TPT_Umum_Avg = AVERAGE(Fact_Panel_Jateng[TPT_Umum])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: df8831cd-d2f7-4488-ae02-10eea3442430
+
+	measure KPI1_TPT_Dasar_Avg = AVERAGE(Fact_Panel_Jateng[TPT_Dasar])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 41a722b0-0002-4b81-8e17-a2f890d98eac
+
+	measure KPI1_TPT_Menengah_Avg = AVERAGE(Fact_Panel_Jateng[TPT_Menengah])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: f6eaaade-dc1c-44c5-8c5c-05b745623526
+
+	measure KPI1_TPT_Tinggi_Avg = AVERAGE(Fact_Panel_Jateng[TPT_Tinggi])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 58e9101b-18d6-4b5a-b73c-a7a44a0ffa78
+
+	measure KPI1_Gap_Terdidik_vs_Umum_pp = [KPI1_TPT_Terdidik_Avg] - [KPI1_TPT_Umum_Avg]
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: fe2e4650-e6ce-4be2-9e85-7d889f7e794f
+
+	measure KPI1_Gap_Terdidik_vs_Dasar_pp = [KPI1_TPT_Terdidik_Avg] - [KPI1_TPT_Dasar_Avg]
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 0655fb39-890a-4819-b6fe-16b4eb7fa17b
+
+	measure KPI1_TPT_Terdidik_YoY_pp =
+			VAR MaxTahun = MAX(Dim_Tahun[Tahun])
+			VAR ValNow = CALCULATE([KPI1_TPT_Terdidik_Avg], Dim_Tahun[Tahun] = MaxTahun)
+			VAR ValPrev = CALCULATE([KPI1_TPT_Terdidik_Avg], Dim_Tahun[Tahun] = MaxTahun - 1)
+			RETURN
+			    IF(NOT ISBLANK(ValPrev), ValNow - ValPrev, BLANK())
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: ad9ee80f-0b4e-49c6-ac29-9ab971a742c8
+
+	measure KPI1_Subtitle_Dynamic =
+			VAR GapUmum = [KPI1_Gap_Terdidik_vs_Umum_pp]
+			VAR SignStr = IF(GapUmum >= 0, "+", "")
+			RETURN
+			    "vs TPT Umum: " & FORMAT([KPI1_TPT_Umum_Avg], "0.00") & "% (" & SignStr & FORMAT(GapUmum, "0.00") & " pp)"
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: ef739899-40a2-4365-bab6-2918d42caa39
+
+	measure KPI2_Rasio_Vokasi_SMK_Avg = AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_SMK])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 0df7bec8-a25c-43af-86e9-58515d66268a
+
+	measure KPI2_Rasio_Vokasi_Tanpa_MA_Avg = AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_Tanpa_MA])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 42b29564-cf2d-49cc-8683-bb1d63dca7ab
+
+	measure KPI2_Pangsa_Murid_MA_Avg = AVERAGE(Fact_Panel_Jateng[Pangsa_Murid_MA])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 28b33bfa-3bd3-4e5c-844b-9ef7e691026d
+
+	measure KPI2_Koreksi_Bias_MA_pp = [KPI2_Rasio_Vokasi_SMK_Avg] - [KPI2_Rasio_Vokasi_Tanpa_MA_Avg]
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: b4604970-fe8e-4fd1-8404-d1c322a7e038
+
+	measure KPI2_Subtitle_Dynamic = "Pangsa MA: " & FORMAT([KPI2_Pangsa_Murid_MA_Avg], "0.0") & "% | TPT Menengah: " & FORMAT([KPI1_TPT_Menengah_Avg], "0.00") & "%"
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: abfe693a-b6d3-4e23-bb8d-24a1409dddeb
+
+	measure KPI3_Wage_to_UMK_Avg = AVERAGE(Fact_Panel_Jateng[Wage_to_UMK_Pct])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 55f10d32-7b83-4bd8-9a8f-4aa0d9025266
+
+	measure KPI3_Count_Kab_Below_UMK = COUNTROWS(FILTER(VALUES(Dim_Klaster_KabKota[Kode_BPS]), CALCULATE(AVERAGE(Fact_Panel_Jateng[Wage_to_UMK_Pct])) < 100))
+		formatString: #,##0
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: f70272b5-e218-48ab-88d3-341ecdc81d78
+
+	measure KPI3_Total_Kab_Selected = DISTINCTCOUNT(Fact_Panel_Jateng[Kode_BPS])
+		formatString: #,##0
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: bdc7fc65-94fd-4473-b496-376fc1e84984
+
+	measure KPI3_Subtitle_Dynamic = "Upah < UMK: " & [KPI3_Count_Kab_Below_UMK] & " dari " & [KPI3_Total_Kab_Selected] & " Kab/Kota"
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 82feffd2-4cd2-4626-a70c-9b96c2065a2e
+
+	measure KPI4_RLS_Avg = AVERAGE(Fact_Panel_Jateng[RLS])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 66c3c362-d1c9-40a9-ace6-4bcf283f4936
+
+	measure KPI4_HLS_Avg = AVERAGE(Fact_Panel_Jateng[HLS])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 6ae8bf73-c351-4d29-863b-779a3e50dce1
+
+	measure KPI4_APS_16_18_Avg = AVERAGE(Fact_Panel_Jateng[APS_16_18])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 5b4b86ff-8669-4873-8c78-de734871679d
+
+	measure KPI4_APS_19_23_2025_Avg = AVERAGE(Macro_2025_Snapshot[APS_19_23_2025])
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: b470772e-84b3-4ea3-b009-86180dc17244
+
+	measure KPI4_RLS_Target_RPJMD = 8.50
+		formatString: #,##0.00
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 4f1e46ae-ccc9-4452-aeb5-f77924de8f93
+
+	measure KPI4_RLS_Progres_RPJMD_Pct = DIVIDE([KPI4_RLS_Avg], [KPI4_RLS_Target_RPJMD], 0) * 100
+		formatString: #,##0.0
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 59e133cf-ea25-47df-bb36-780deab20ca2
+
+	measure KPI4_Subtitle_Dynamic = "HLS: " & FORMAT([KPI4_HLS_Avg], "0.00") & " Thn | Progres RPJMD: " & FORMAT([KPI4_RLS_Progres_RPJMD_Pct], "0.0") & "%"
+		displayFolder: 01. Halaman 1 - KPI Utama
+		lineageTag: 63d7a431-4744-4fe2-8cf5-cb0753f2ea41
+
+	measure Quad_SI_Supply_Val = AVERAGE(Fact_Panel_Jateng[SI_Supply])
+		formatString: #,##0.00
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: 912ef1b1-40c7-417d-9c9f-e57b05ae651e
+
+	measure Quad_SI_Demand_Val = AVERAGE(Fact_Panel_Jateng[SI_Demand])
+		formatString: #,##0.00
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: 285c6454-a65c-4af5-8bb5-71d6f8dce5ca
+
+	measure Quad_Const_Median_Supply_Jateng = CALCULATE(MEDIAN(Dim_Klaster_KabKota[SI_Supply]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: 4750193a-f744-40ba-91a9-a212528c2d96
+
+	measure Quad_Const_Median_Demand_Jateng = CALCULATE(MEDIAN(Dim_Klaster_KabKota[SI_Demand]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: 0961f108-426d-4415-a538-430d4624dbd8
+
+	measure Quad_Const_Mean_Supply_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Supply]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: 22f27a84-3205-4c8c-ac48-fa1cbf20562d
+
+	measure Quad_Const_Mean_Demand_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Demand]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: 9f15a688-4075-4d14-86c5-91344d2ea88f
+
+	measure Color_Klaster_Hex =
+			VAR Klaster = SELECTEDVALUE(Dim_Klaster_KabKota[Klaster_ID])
+			RETURN
+			    SWITCH(
+			        Klaster,
+			        "Klaster 1", "#0072B2",
+			        "Klaster 2", "#009E73",
+			        "Klaster 3", "#E69F00",
+			        "Klaster 4", "#D55E00",
+			        "#64748B"
+			    )
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: 88fa1883-e69f-4b40-8289-2683e508e3f9
+
+	measure Narrative_Page1_Insight = ```
+			VAR SelectedCount = DISTINCTCOUNT(Dim_Klaster_KabKota[Kode_BPS])
+			VAR SingleKab = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_KabKota])
+			VAR SingleKlaster = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Profil_Klaster])
+			VAR SingleKuadran = SELECTEDVALUE(Dim_Klaster_KabKota[Kuadran_Supply_Demand])
+			VAR SingleMedoid = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan])
+			VAR IsOutlierMCD = SELECTEDVALUE(Dim_Klaster_KabKota[Outlier_Robust_MCD])
+			VAR D2_MCD = SELECTEDVALUE(Dim_Klaster_KabKota[Mahalanobis_MCD_D2])
+			RETURN
+			    IF(
+			        SelectedCount = 1,
+			        "PROFIL DAERAH (" & UPPER(SingleKab) & "): Tergabung dalam " & SingleKlaster & 
+			        " dengan titik acuan (Medoid) " & SingleMedoid & ". Posisi struktural berada pada " & SingleKuadran & 
+			        ". Rata-rata TPT Terdidik tercatat " & FORMAT([KPI1_TPT_Terdidik_Avg], "0.00") & "% (selisih " & 
+			        FORMAT([KPI1_Gap_Terdidik_vs_Dasar_pp], "+0.00;-0.00") & " pp terhadap TPT Pendidikan Dasar) dengan Rasio Vokasi SMK " & 
+			        FORMAT([KPI2_Rasio_Vokasi_SMK_Avg], "0.00") & "%. " & 
+			        IF(IsOutlierMCD = TRUE(), "[Catatan Diagnostik: Terdeteksi sebagai Pencilan Multivariat Robust MCD dengan D² = " & FORMAT(D2_MCD, "0.00") & " > χ²₀.₉₇₅ = 11,14].", "[Catatan Diagnostik: Berada dalam sebaran normal multivariat Robust MCD dengan D² = " & FORMAT(D2_MCD, "0.00") & "]."),
+			        "TEMUAN MAKRO (" & SelectedCount & " KAB/KOTA TERPILIH): Tingkat Pengangguran Terdidik rata-rata mencapai " & 
+			        FORMAT([KPI1_TPT_Terdidik_Avg], "0.00") & "%, melampaui TPT Umum (" & FORMAT([KPI1_TPT_Umum_Avg], "0.00") & 
+			        "%) dan TPT Pendidikan Dasar (" & FORMAT([KPI1_TPT_Dasar_Avg], "0.00") & "%). Meskipun Rasio Orientasi Vokasi SMK mencapai " & 
+			        FORMAT([KPI2_Rasio_Vokasi_SMK_Avg], "0.00") & "% (setelah dikoreksi pangsa siswa MA sebesar " & FORMAT([KPI2_Pangsa_Murid_MA_Avg], "0.0") & 
+			        "%), sebanyak " & [KPI3_Count_Kab_Below_UMK] & " daerah masih memiliki rata-rata upah formal di bawah UMK. Deteksi Robust MCD mengidentifikasi 4 kabupaten pencilan struktural (Cilacap, Brebes, Demak, Tegal) yang memvalidasi pemilihan algoritma K-Medoids (PAM)."
+			    )
+			```
+		displayFolder: 02. Halaman 1 - Kuadran & Narasi
+		lineageTag: cefea414-9650-4240-b0c1-1d9f8b5071f6
+
+	measure Reg_Beta_Selected = AVERAGE(Model_Coefficients[Beta_Koefisien])
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 8fc7db5f-14c6-43bd-84ae-18ad517b04cf
+
+	measure Reg_Beta_Standardized_Selected = AVERAGE(Model_Coefficients[Beta_Standardized])
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: c76c6957-77a7-4c38-8ae0-9bea8234dd4f
+
+	measure Reg_SE_Robust_Selected = AVERAGE(Model_Coefficients[Std_Error_Robust])
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: fac89d65-7fb4-4a72-aeb4-42b1a00043a1
+
+	measure Reg_CI95_Lower_Selected = AVERAGE(Model_Coefficients[CI95_Lower])
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: e0774004-07de-48a7-abd9-acf7efaa526e
+
+	measure Reg_CI95_Upper_Selected = AVERAGE(Model_Coefficients[CI95_Upper])
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 4e4ab834-9f59-44f9-a63b-8ddacf1c86e9
+
+	measure Reg_P_Value_Selected = AVERAGE(Model_Coefficients[P_Value_Robust])
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 54bcc22f-5bcc-4ed6-bf25-8cc7454b3e01
+
+	measure Reg_Sig_Badge = SELECTEDVALUE(Model_Coefficients[Kategori_Signifikansi], "-")
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 3200f110-4573-47a7-9776-b49556263591
+
+	measure ME_Beta_Vokasi_Mod = CALCULATE(MAX(Model_Coefficients[Beta_Koefisien]), Model_Coefficients[Model_ID] = "REM_Time_Interaksi_Moderasi", Model_Coefficients[Nama_Variabel] = "Rasio_Vokasi_SMK", ALL(Param_Model_Selector))
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: a22cb237-ed67-450c-af49-24bc96a4629c
+
+	measure ME_Gamma_Interaksi_Mod = CALCULATE(MAX(Model_Coefficients[Beta_Koefisien]), Model_Coefficients[Model_ID] = "REM_Time_Interaksi_Moderasi", Model_Coefficients[Nama_Variabel] = "Interaksi_Vokasi_Modern_Raw", ALL(Param_Model_Selector))
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: fb5d2a69-01fd-43f3-bee3-a9a17c238c95
+
+	measure ME_Vokasi_at_P25_Modern = [ME_Beta_Vokasi_Mod] + ([ME_Gamma_Interaksi_Mod] / 100.0) * 67.6597
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 61313d40-a76b-4510-acd9-f0208d605fd1
+
+	measure ME_Vokasi_at_P50_Modern = [ME_Beta_Vokasi_Mod] + ([ME_Gamma_Interaksi_Mod] / 100.0) * 76.3208
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 37704dab-8847-4052-b620-1fb93e526d0d
+
+	measure ME_Vokasi_at_P75_Modern = [ME_Beta_Vokasi_Mod] + ([ME_Gamma_Interaksi_Mod] / 100.0) * 86.2790
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 0f9d02ed-d52a-4fa1-8736-54e4cf2f58ea
+
+	measure ME_Vokasi_at_Selected_Kab =
+			VAR ModernAktual = AVERAGE(Fact_Panel_Jateng[Share_Modern_Sector])
+			RETURN
+			    [ME_Beta_Vokasi_Mod] + ([ME_Gamma_Interaksi_Mod] / 100.0) * ModernAktual
+		formatString: #,##0.0000
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: 4c5b3278-8663-4619-a218-67c3c87f7201
+
+	measure Diag_Summary_Callout =
+			VAR SelectedMod = SELECTEDVALUE(Param_Model_Selector[Model_ID], "REM_Time_Clustered_Utama")
+			VAR R2_O = CALCULATE(MAX(Model_Coefficients[R2_Overall]), Model_Coefficients[Model_ID] = SelectedMod)
+			VAR R2_B = CALCULATE(MAX(Model_Coefficients[R2_Between]), Model_Coefficients[Model_ID] = SelectedMod)
+			VAR R2_W = CALCULATE(MAX(Model_Coefficients[R2_Within]), Model_Coefficients[Model_ID] = SelectedMod)
+			RETURN
+			    "Ringkasan Goodness-of-Fit (" & SelectedMod & "): R² Between = " & FORMAT(R2_B * 100, "0.00") & "% | R² Overall = " & FORMAT(R2_O * 100, "0.00") & "% | R² Within = " & FORMAT(R2_W * 100, "0.00") & "%. Uji Breusch-Pagan LM = 35,46 (p < 0,001) & Hausman Klasik = 9,67 (p = 0,2892) mengonfirmasi efisiensi REM dalam menangkap variasi struktural antar-kabupaten/kota dengan koreksi Driscoll-Kraay Robust SE (Max VIF = 8,99 < 10)."
+		displayFolder: 03. Halaman 2 - Koefisien & Diagnostik
+		lineageTag: d954e742-c1c3-407d-9b6d-2b479d9a1ee2
+
+	measure Bench_Nama_Medoid_Aktif = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan], "Pilih 1 Kab/Kota atau Klaster")
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 1b52aa65-bec3-4acc-870f-041972623d4c
+
+	measure Bench_TPT_Terdidik_KabTerpilih = [KPI1_TPT_Terdidik_Avg]
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: f9af9f2a-8d07-4e9c-8839-d468311a03e1
+
+	measure Bench_TPT_Terdidik_Medoid =
+			VAR TargetMedoid = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan])
+			RETURN
+			    IF(NOT ISBLANK(TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Y1_TPT_Terdidik]), ALL(Dim_Klaster_KabKota), Dim_Klaster_KabKota[Nama_KabKota] = TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Y1_TPT_Terdidik]), Dim_Klaster_KabKota[Is_Medoid] = "Ya"))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 262b2c6e-7916-4a75-8538-c954c9dbcdcd
+
+	measure Bench_TPT_Terdidik_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[Y1_TPT_Terdidik]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 5f703881-9ec8-46c2-9345-145171035781
+
+	measure Bench_SI_Supply_KabTerpilih = AVERAGE(Fact_Panel_Jateng[SI_Supply])
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 3f6d4e14-6dfd-412a-b327-3220b177e1f8
+
+	measure Bench_SI_Supply_Medoid =
+			VAR TargetMedoid = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan])
+			RETURN
+			    IF(NOT ISBLANK(TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Supply]), ALL(Dim_Klaster_KabKota), Dim_Klaster_KabKota[Nama_KabKota] = TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Supply]), Dim_Klaster_KabKota[Is_Medoid] = "Ya"))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 678c2926-df70-4fb5-9070-1b0929b3865e
+
+	measure Bench_SI_Supply_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Supply]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 43f357e4-1f84-4661-b3c7-3fdad60183cb
+
+	measure Bench_SI_Demand_KabTerpilih = AVERAGE(Fact_Panel_Jateng[SI_Demand])
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: b522c55d-3715-495e-8be5-adfcb9681f24
+
+	measure Bench_SI_Demand_Medoid =
+			VAR TargetMedoid = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan])
+			RETURN
+			    IF(NOT ISBLANK(TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Demand]), ALL(Dim_Klaster_KabKota), Dim_Klaster_KabKota[Nama_KabKota] = TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Demand]), Dim_Klaster_KabKota[Is_Medoid] = "Ya"))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: a92fa289-3425-4c5e-9630-f89185d025f7
+
+	measure Bench_SI_Demand_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[SI_Demand]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 7943bbbe-a4fe-478c-ab88-5165444e8f81
+
+	measure Bench_Vokasi_KabTerpilih = AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_SMK])
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 8f985bc7-e5c4-4857-b2ff-98a17241795a
+
+	measure Bench_Vokasi_Medoid =
+			VAR TargetMedoid = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan])
+			RETURN
+			    IF(NOT ISBLANK(TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_SMK]), ALL(Dim_Klaster_KabKota), Dim_Klaster_KabKota[Nama_KabKota] = TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_SMK]), Dim_Klaster_KabKota[Is_Medoid] = "Ya"))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: db3058e7-784a-43c1-aff9-3466c454d4dd
+
+	measure Bench_Vokasi_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_SMK]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: db9387df-ca53-49ac-b30a-ad1c97b6177f
+
+	measure Bench_Modern_KabTerpilih = AVERAGE(Fact_Panel_Jateng[Share_Modern_Sector])
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: f0383be2-62c2-43d9-8b72-25522f132d9f
+
+	measure Bench_Modern_Medoid =
+			VAR TargetMedoid = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan])
+			RETURN
+			    IF(NOT ISBLANK(TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Share_Modern_Sector]), ALL(Dim_Klaster_KabKota), Dim_Klaster_KabKota[Nama_KabKota] = TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Share_Modern_Sector]), Dim_Klaster_KabKota[Is_Medoid] = "Ya"))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: d950af1a-e301-4e36-b5d5-d220c93adce0
+
+	measure Bench_Modern_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[Share_Modern_Sector]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 7a44612f-b596-47e8-9705-fd963fe92a9f
+
+	measure Bench_WageUMK_KabTerpilih = AVERAGE(Fact_Panel_Jateng[Wage_to_UMK_Pct])
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 30a27b18-8e7d-406c-a1f3-2a8eb35abf90
+
+	measure Bench_WageUMK_Medoid =
+			VAR TargetMedoid = SELECTEDVALUE(Dim_Klaster_KabKota[Nama_Medoid_Rujukan])
+			RETURN
+			    IF(NOT ISBLANK(TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Wage_to_UMK_Pct]), ALL(Dim_Klaster_KabKota), Dim_Klaster_KabKota[Nama_KabKota] = TargetMedoid), CALCULATE(AVERAGE(Fact_Panel_Jateng[Wage_to_UMK_Pct]), Dim_Klaster_KabKota[Is_Medoid] = "Ya"))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: da1a8a84-57b8-4fcf-b97b-f5b94ea78381
+
+	measure Bench_WageUMK_Jateng = CALCULATE(AVERAGE(Fact_Panel_Jateng[Wage_to_UMK_Pct]), ALL(Dim_Klaster_KabKota))
+		formatString: #,##0.00
+		displayFolder: 04. Halaman 2 - Benchmarking Medoid
+		lineageTag: 2631cb90-88d0-4c33-b5cd-b4e6c40828ab
+
+	measure Val_Delta_RLS = SELECTEDVALUE(Slider_Delta_RLS[Value], 0)
+		formatString: #,##0.0
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 2b51b2b0-d1e9-4fc2-a8d9-cc6a2b09e03c
+
+	measure Val_Delta_APS = SELECTEDVALUE(Slider_Delta_APS[Value], 0)
+		formatString: #,##0.0
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 66fc1812-a56d-47b7-847b-dd0f54318079
+
+	measure Val_Delta_Vokasi = SELECTEDVALUE(Slider_Delta_Vokasi[Value], 0)
+		formatString: #,##0.0
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: bbb4ce36-4b85-4d96-9b9f-775054d26408
+
+	measure Val_Delta_Modern = SELECTEDVALUE(Slider_Delta_Modern[Value], 0)
+		formatString: #,##0.0
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: a5aefe2f-ae2b-44ae-8d42-70adcda7ae33
+
+	measure Sim_Delta_TPT_pp =
+			VAR ActiveModel = SELECTEDVALUE(Param_Model_Selector[Model_ID], "REM_Time_Clustered_Utama")
+			VAR d_RLS    = [Val_Delta_RLS]
+			VAR d_APS    = [Val_Delta_APS]
+			VAR d_Vokasi = [Val_Delta_Vokasi]
+			VAR d_Modern = [Val_Delta_Modern]
+			
+			VAR V_Aktual = AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_SMK])
+			VAR M_Aktual = AVERAGE(Fact_Panel_Jateng[Share_Modern_Sector])
+			
+			VAR b_RLS = CALCULATE(MAX(Model_Coefficients[Beta_Koefisien]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "RLS")
+			VAR b_APS = CALCULATE(MAX(Model_Coefficients[Beta_Koefisien]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "APS_16_18")
+			VAR b_Vok = CALCULATE(MAX(Model_Coefficients[Beta_Koefisien]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "Rasio_Vokasi_SMK")
+			VAR b_Mod = CALCULATE(MAX(Model_Coefficients[Beta_Koefisien]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "Share_Modern_Sector")
+			VAR g_Int = COALESCE(CALCULATE(MAX(Model_Coefficients[Beta_Koefisien]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "Interaksi_Vokasi_Modern_Raw"), 0)
+			
+			VAR Delta_Interaksi_Scaled = ((V_Aktual * d_Modern) + (M_Aktual * d_Vokasi) + (d_Vokasi * d_Modern)) / 100.0
+			
+			RETURN
+			    (b_RLS * d_RLS) + (b_APS * d_APS) + (b_Vok * d_Vokasi) + (b_Mod * d_Modern) + (g_Int * Delta_Interaksi_Scaled)
+		formatString: +#,##0.00;-#,##0.00;0.00
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 8a74aa3c-2a8e-41c4-bc35-a17fc1041a6e
+
+	measure Sim_TPT_Terdidik_Projected = MAX(0, [KPI1_TPT_Terdidik_Avg] + [Sim_Delta_TPT_pp])
+		formatString: #,##0.00
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 5c14cb1b-4b04-4544-a414-ecb988f5fa94
+
+	measure Sim_SE_Delta = ```
+			VAR ActiveModel = SELECTEDVALUE(Param_Model_Selector[Model_ID], "REM_Time_Clustered_Utama")
+			VAR d_RLS    = [Val_Delta_RLS]
+			VAR d_APS    = [Val_Delta_APS]
+			VAR d_Vokasi = [Val_Delta_Vokasi]
+			VAR d_Modern = [Val_Delta_Modern]
+			
+			VAR V_Aktual = AVERAGE(Fact_Panel_Jateng[Rasio_Vokasi_SMK])
+			VAR M_Aktual = AVERAGE(Fact_Panel_Jateng[Share_Modern_Sector])
+			VAR Delta_Interaksi_Scaled = ((V_Aktual * d_Modern) + (M_Aktual * d_Vokasi) + (d_Vokasi * d_Modern)) / 100.0
+			
+			VAR se_RLS = CALCULATE(MAX(Model_Coefficients[Std_Error_Robust]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "RLS")
+			VAR se_APS = CALCULATE(MAX(Model_Coefficients[Std_Error_Robust]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "APS_16_18")
+			VAR se_Vok = CALCULATE(MAX(Model_Coefficients[Std_Error_Robust]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "Rasio_Vokasi_SMK")
+			VAR se_Mod = CALCULATE(MAX(Model_Coefficients[Std_Error_Robust]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "Share_Modern_Sector")
+			VAR se_Int = COALESCE(CALCULATE(MAX(Model_Coefficients[Std_Error_Robust]), Model_Coefficients[Model_ID] = ActiveModel, Model_Coefficients[Nama_Variabel] = "Interaksi_Vokasi_Modern_Raw"), 0)
+			
+			VAR Var_Total = 
+			    POWER(d_RLS * se_RLS, 2) + 
+			    POWER(d_APS * se_APS, 2) + 
+			    POWER(d_Vokasi * se_Vok, 2) + 
+			    POWER(d_Modern * se_Mod, 2) + 
+			    POWER(Delta_Interaksi_Scaled * se_Int, 2)
+			RETURN
+			    SQRT(Var_Total)
+			```
+		formatString: #,##0.0000
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: ecbdd301-0d5c-408f-9c0d-415a9b57ded4
+
+	measure Sim_TPT_CI95_Lower = MAX(0, [Sim_TPT_Terdidik_Projected] - (1.96 * [Sim_SE_Delta]))
+		formatString: #,##0.00
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 3e0da10c-cd18-4704-b84f-cf1ba9911e6f
+
+	measure Sim_TPT_CI95_Upper = [Sim_TPT_Terdidik_Projected] + (1.96 * [Sim_SE_Delta])
+		formatString: #,##0.00
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: c932a14d-832b-428a-b534-4ebe12f09e14
+
+	measure Sim_CI95_Text_Badge = "Rentang CI 95%: [" & FORMAT([Sim_TPT_CI95_Lower], "0.00") & "% s.d. " & FORMAT([Sim_TPT_CI95_Upper], "0.00") & "%]"
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 45b9af0a-4cde-4040-beb5-8934447ff304
+
+	measure Policy_Rekomendasi_Disdik = SELECTEDVALUE(Dim_Klaster_KabKota[Rekomendasi_Disdik], "Pilih Kabupaten/Kota atau Klaster pada peta/slicer untuk menampilkan rekomendasi spesifik Dinas Pendidikan & Kebudayaan Provinsi Jawa Tengah.")
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: ca14ee08-c52f-42f3-8126-a167cd7e8309
+
+	measure Policy_Rekomendasi_Disnaker = SELECTEDVALUE(Dim_Klaster_KabKota[Rekomendasi_Disnaker], "Pilih Kabupaten/Kota atau Klaster pada peta/slicer untuk menampilkan rekomendasi spesifik Disnakertrans & Bappeda Kabupaten/Kota.")
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 14adf14c-7a7c-44a2-9b4a-41d17e03badf
+
+	measure Kab_Random_Effect_Resid_Mean = AVERAGE(Fact_Panel_Jateng[Resid_REM])
+		formatString: #,##0.0000
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 81d166c3-92d9-44f9-ba54-b36e65944cee
+
+	measure Kab_Alpha_Fixed_Effect_1Way = AVERAGE(Dim_Klaster_KabKota[Alpha_Fixed_Effect_1Way])
+		formatString: #,##0.0000
+		displayFolder: 05. Halaman 2 - What-If Simulator
+		lineageTag: 1cfe3a1b-d08d-46a5-a5f2-6c5ba006ed4e
+
+	partition _Measures_DAC = calculated
+		mode: import
+		source = {1}
+

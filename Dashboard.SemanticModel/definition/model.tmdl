@@ -1,0 +1,30 @@
+model Model
+	culture: id-ID
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: id-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Klaster_KabKota","Dim_Tahun","Fact_Panel_Jateng","Macro_2025_Snapshot","Model_Coefficients","Model_Diagnostics"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Klaster_KabKota
+ref table Dim_Tahun
+ref table Fact_Panel_Jateng
+ref table Macro_2025_Snapshot
+ref table Model_Coefficients
+ref table Model_Diagnostics
+ref table _Measures_DAC
+ref table Param_Model_Selector
+ref table Slider_Delta_RLS
+ref table Slider_Delta_APS
+ref table Slider_Delta_Vokasi
+ref table Slider_Delta_Modern
+
+ref cultureInfo id-ID
+

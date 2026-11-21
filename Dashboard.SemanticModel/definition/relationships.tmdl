@@ -1,0 +1,18 @@
+relationship 2c7fa12e-e229-a537-ddc1-a30a3974f28e
+	fromColumn: Fact_Panel_Jateng.Tahun
+	toColumn: Dim_Tahun.Tahun
+
+relationship 9cd3f22d-8ad2-0a57-aaad-174f8ee61446
+	fromColumn: Fact_Panel_Jateng.Kode_BPS
+	toColumn: Dim_Klaster_KabKota.Kode_BPS
+
+relationship c1eeb014-0069-2233-d2e6-ab9fa8ed29bb
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Dim_Klaster_KabKota.Kode_BPS
+	toColumn: Macro_2025_Snapshot.Kode_BPS
+
+relationship Rel_ModelSelector_Coefficients
+	fromColumn: Model_Coefficients.Model_ID
+	toColumn: Param_Model_Selector.Model_ID
+

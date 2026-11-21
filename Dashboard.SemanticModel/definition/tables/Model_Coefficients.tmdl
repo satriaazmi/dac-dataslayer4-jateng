@@ -1,0 +1,164 @@
+table Model_Coefficients
+	lineageTag: 578a84d3-9779-422d-9f16-27d7db91bd56
+
+	column Model_ID
+		dataType: string
+		lineageTag: dd1e02dc-198c-4202-ac55-3a455e81e3d5
+		summarizeBy: none
+		sourceColumn: Model_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variabel_Dependen
+		dataType: string
+		lineageTag: 644a2b07-c5d3-4957-b810-cf02ad061b3c
+		summarizeBy: none
+		sourceColumn: Variabel_Dependen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nama_Variabel
+		dataType: string
+		lineageTag: 94a7e1e1-9426-4c2e-98a3-2338047b66aa
+		summarizeBy: none
+		sourceColumn: Nama_Variabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Label_Tampilan
+		dataType: string
+		lineageTag: 327b45a9-1855-4f25-a7d7-76ee92876df2
+		summarizeBy: none
+		sourceColumn: Label_Tampilan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dimensi
+		dataType: string
+		lineageTag: 8b15ba05-58f9-462a-829b-068ac060a985
+		summarizeBy: none
+		sourceColumn: Dimensi
+
+		annotation SummarizationSetBy = Automatic
+
+	column Beta_Koefisien
+		dataType: double
+		lineageTag: c6b25f28-f6f5-4665-8c9d-5259832b6ebb
+		summarizeBy: sum
+		sourceColumn: Beta_Koefisien
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Std_Error_Robust
+		dataType: double
+		lineageTag: edefddfe-bf05-4a21-9513-8cb02a5f48cc
+		summarizeBy: sum
+		sourceColumn: Std_Error_Robust
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column T_Stat_Robust
+		dataType: double
+		lineageTag: 244c35ea-bc73-4335-8624-529386c04782
+		summarizeBy: sum
+		sourceColumn: T_Stat_Robust
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column P_Value_Robust
+		dataType: double
+		lineageTag: 75401a2e-c62d-499a-8aaf-306a7621d45f
+		summarizeBy: sum
+		sourceColumn: P_Value_Robust
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Kategori_Signifikansi
+		dataType: string
+		lineageTag: 62fe2d20-c179-4c91-bf17-ba8bbeb4a98d
+		summarizeBy: none
+		sourceColumn: Kategori_Signifikansi
+
+		annotation SummarizationSetBy = Automatic
+
+	column CI95_Lower
+		dataType: double
+		lineageTag: 8fe2de65-1c27-49c7-b125-f83a4a8a3596
+		summarizeBy: sum
+		sourceColumn: CI95_Lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CI95_Upper
+		dataType: double
+		lineageTag: 9ee16827-9d83-48fd-9c2d-a6eda3f723c9
+		summarizeBy: sum
+		sourceColumn: CI95_Upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Beta_Standardized
+		dataType: double
+		lineageTag: 0efe0b8d-8b1a-45f1-b179-70498e9c15d8
+		summarizeBy: sum
+		sourceColumn: Beta_Standardized
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column R2_Overall
+		dataType: double
+		lineageTag: c5e2c478-fa0f-46b8-967d-be2e20029fb3
+		summarizeBy: sum
+		sourceColumn: R2_Overall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column R2_Within
+		dataType: double
+		lineageTag: 0349be2d-a951-4d91-942b-99df0504a227
+		summarizeBy: sum
+		sourceColumn: R2_Within
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column R2_Between
+		dataType: double
+		lineageTag: b466f0da-fd52-452b-bdc8-9de633d5699c
+		summarizeBy: sum
+		sourceColumn: R2_Between
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Model_Coefficients = m
+		mode: import
+		source =
+				let
+				    Sumber = Excel.Workbook(File.Contents("C:\Users\Satria Musthofa Azmi\Downloads\LOMBA Data Slayer\Master_Dataset_DAC_Jateng.xlsx"), null, true),
+				    Model_Coefficients_Sheet = Sumber{[Item="Model_Coefficients",Kind="Sheet"]}[Data],
+				    #"Header yang Ditingkatkan" = Table.PromoteHeaders(Model_Coefficients_Sheet, [PromoteAllScalars=true]),
+				    #"Jenis yang Diubah" = Table.TransformColumnTypes(#"Header yang Ditingkatkan",{{"Model_ID", type text}, {"Variabel_Dependen", type text}, {"Nama_Variabel", type text}, {"Label_Tampilan", type text}, {"Dimensi", type text}, {"Beta_Koefisien", type number}, {"Std_Error_Robust", type number}, {"T_Stat_Robust", type number}, {"P_Value_Robust", type number}, {"Kategori_Signifikansi", type text}, {"CI95_Lower", type number}, {"CI95_Upper", type number}, {"Beta_Standardized", type number}, {"R2_Overall", type number}, {"R2_Within", type number}, {"R2_Between", type number}})
+				in
+				    #"Jenis yang Diubah"
+
+	annotation PBI_ResultType = Table
+

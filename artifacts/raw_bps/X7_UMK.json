@@ -1,0 +1,908 @@
+{
+  "2020": [
+    [
+      "Kabupaten/Kota di Provinsi Jawa Tengah"
+    ],
+    [
+      "Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah (rupiah)"
+    ],
+    [
+      "2020"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "2.158.327,00"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "1.900.000,00"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "1.940.800,00"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "1.748.000,00"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "1.835.000,00"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "1.845.000,00"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "1.859.000,00"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "2.042.200,00"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "1.942.500,00"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "1.947.821,00"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "1.938.000,00"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "1.797.000,00"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "1.989.000,00"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "1.815.915,00"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "1.830.000,00"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "1.834.000,00"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "1.802.000,00"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "1.891.000,00"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "2.218.452,00"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "2.040.000,00"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "2.432.000,00"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "2.229.881,00"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "1.825.200,00"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "2.261.775,00"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "2.061.700,00"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "2.018.161,00"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "1.865.000,00"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "1.896.000,00"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "1.807.614,00"
+    ],
+    [
+      "3371 Kota Magelang",
+      "1.853.000,00"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "1.956.200,00"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "2.034.915,00"
+    ],
+    [
+      "3374 Kota Semarang",
+      "2.715.000,00"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "2.072.000,00"
+    ],
+    [
+      "3376 Kota Tegal",
+      "1.925.000,00"
+    ]
+  ],
+  "2021": [
+    [
+      "Kabupaten/Kota di Provinsi Jawa Tengah"
+    ],
+    [
+      "Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah (rupiah)"
+    ],
+    [
+      "2021"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "2.228.904,00"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "1.970.000,00"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "1.988.000,00"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "1.805.000,00"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "1.895.000,00"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "1.905.400,00"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "1.920.000,00"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "2.075.000,00"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "2.000.000,00"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "2.011.514,91"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "1.986.450,00"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "1.827.000,00"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "2.054.040,00"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "1.829.500,00"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "1.890.000,00"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "1.894.000,00"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "1.861.000,00"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "1.953.000,00"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "2.290.995,33"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "2.107.000,00"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "2.511.526,00"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "2.302.797,59"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "1.885.000,00"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "2.335.735,00"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "2.129.117,00"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "2.084.155,14"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "1.926.000,00"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "1.958.000,00"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "1.866.722,90"
+    ],
+    [
+      "3371 Kota Magelang",
+      "1.914.000,00"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "2.013.810,00"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "2.101.457,14"
+    ],
+    [
+      "3374 Kota Semarang",
+      "2.810.025,00"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "2.139.754,00"
+    ],
+    [
+      "3376 Kota Tegal",
+      "1.982.750,00"
+    ]
+  ],
+  "2022": [
+    [
+      "Kabupaten/Kota di Provinsi Jawa Tengah"
+    ],
+    [
+      "Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah (rupiah)"
+    ],
+    [
+      "2022"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "2.230.731,50"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "1.983.261,84"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "1.996.814,94"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "1.819.835,17"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "1.906.781,84"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "1.911.850,80"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "1.931.285,33"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "2.081.807,18"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "2.010.299,30"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "2.015.623,36"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "1.998.153,18"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "1.839.043,99"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "2.064.313,20"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "1.839.429,56"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "1.894.032,10"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "1.904.196,69"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "1.874.322,05"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "1.968.339,04"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "2.293.058,26"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "2.108.403,11"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "2.513.005,89"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "2.311.254,15"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "1.887.832,11"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "2.340.312,28"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "2.132.535,02"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "2.094.646,19"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "1.940.890,41"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "1.968.446,34"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "1.885.019,39"
+    ],
+    [
+      "3371 Kota Magelang",
+      "1.935.913,27"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "2.035.720,17"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "2.128.523,19"
+    ],
+    [
+      "3374 Kota Semarang",
+      "2.835.021,29"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "2.156.213,77"
+    ],
+    [
+      "3376 Kota Tegal",
+      "2.005.930,52"
+    ]
+  ],
+  "2023": [
+    [
+      "Kabupaten/Kota di Provinsi Jawa Tengah"
+    ],
+    [
+      "Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah (rupiah)"
+    ],
+    [
+      "2023"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "2.383.090,46"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "2.118.123,64"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "2.130.980,94"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "1.958.169,69"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "2.035.890,04"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "2.043.902,33"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "2.076.208,98"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "2.236.776,91"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "2.155.712,29"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "2.152.322,94"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "2.138.247,70"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "1.968.448,32"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "2.207.483,64"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "1.969.569,00"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "2.029.569,04"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "2.040.080,17"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "2.015.927,08"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "2.107.697,44"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "2.439.813,98"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "2.272.626,63"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "2.680.421,39"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "2.480.988,00"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "2.027.569,32"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "2.508.299,90"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "2.282.025,72"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "2.247.345,90"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "2.081.783,00"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "2.106.237,58"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "2.018.836,92"
+    ],
+    [
+      "3371 Kota Magelang",
+      "2.066.006,64"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "2.174.169,00"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "2.284.179,97"
+    ],
+    [
+      "3374 Kota Semarang",
+      "3.060.348,78"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "2.305.822,66"
+    ],
+    [
+      "3376 Kota Tegal",
+      "2.145.012,11"
+    ]
+  ],
+  "2024": [
+    [
+      "Kabupaten/Kota di Provinsi Jawa Tengah"
+    ],
+    [
+      "Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah (rupiah)"
+    ],
+    [
+      "2024"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "2.479.106,00"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "2.195.690,00"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "2.195.571,00"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "2.038.005,00"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "2.121.947,00"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "2.127.641,00"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "2.159.175,00"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "2.316.890,00"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "2.250.327,00"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "2.224.012,00"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "2.215.482,00"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "2.047.500,00"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "2.288.366,00"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "2.049.000,00"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "2.116.516,00"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "2.101.813,00"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "2.099.689,00"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "2.190.000,00"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "2.516.888,00"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "2.450.915,00"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "2.761.236,00"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "2.582.287,00"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "2.109.690,00"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "2.613.573,00"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "2.379.702,00"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "2.334.886,00"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "2.156.000,00"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "2.191.161,00"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "2.103.100,00"
+    ],
+    [
+      "3371 Kota Magelang",
+      "2.142.000,00"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "2.269.070,00"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "2.378.951,00"
+    ],
+    [
+      "3374 Kota Semarang",
+      "3.243.969,00"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "2.389.801,00"
+    ],
+    [
+      "3376 Kota Tegal",
+      "2.231.628,00"
+    ]
+  ],
+  "2025": [
+    [
+      "Kabupaten/Kota di Provinsi Jawa Tengah"
+    ],
+    [
+      "Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah (rupiah)"
+    ],
+    [
+      "2025"
+    ],
+    [
+      "3301 Kabupaten Cilacap",
+      "2.640.248,00"
+    ],
+    [
+      "3302 Kabupaten Banyumas",
+      "2.338.410,00"
+    ],
+    [
+      "3303 Kabupaten Purbalingga",
+      "2.338.283,00"
+    ],
+    [
+      "3304 Kabupaten Banjarnegara",
+      "2.170.475,00"
+    ],
+    [
+      "3305 Kabupaten Kebumen",
+      "2.259.874,00"
+    ],
+    [
+      "3306 Kabupaten Purworejo",
+      "2.265.938,00"
+    ],
+    [
+      "3307 Kabupaten Wonosobo",
+      "2.299.521,00"
+    ],
+    [
+      "3308 Kabupaten Magelang",
+      "2.467.488,00"
+    ],
+    [
+      "3309 Kabupaten Boyolali",
+      "2.396.598,00"
+    ],
+    [
+      "3310 Kabupaten Klaten",
+      "2.389.873,00"
+    ],
+    [
+      "3311 Kabupaten Sukoharjo",
+      "2.359.488,00"
+    ],
+    [
+      "3312 Kabupaten Wonogiri",
+      "2.180.588,00"
+    ],
+    [
+      "3313 Kabupaten Karanganyar",
+      "2.437.110,00"
+    ],
+    [
+      "3314 Kabupaten Sragen",
+      "2.182.200,00"
+    ],
+    [
+      "3315 Kabupaten Grobogan",
+      "2.254.090,00"
+    ],
+    [
+      "3316 Kabupaten Blora",
+      "2.238.431,00"
+    ],
+    [
+      "3317 Kabupaten Rembang",
+      "2.236.169,00"
+    ],
+    [
+      "3318 Kabupaten Pati",
+      "2.332.350,00"
+    ],
+    [
+      "3319 Kabupaten Kudus",
+      "2.680.486,00"
+    ],
+    [
+      "3320 Kabupaten Jepara",
+      "2.610.224,00"
+    ],
+    [
+      "3321 Kabupaten Demak",
+      "2.940.716,00"
+    ],
+    [
+      "3322 Kabupaten Semarang",
+      "2.750.136,00"
+    ],
+    [
+      "3323 Kabupaten Temanggung",
+      "2.246.850,00"
+    ],
+    [
+      "3324 Kabupaten Kendal",
+      "2.783.455,00"
+    ],
+    [
+      "3325 Kabupaten Batang",
+      "2.534.383,00"
+    ],
+    [
+      "3326 Kabupaten Pekalongan",
+      "2.486.654,00"
+    ],
+    [
+      "3327 Kabupaten Pemalang",
+      "2.296.140,00"
+    ],
+    [
+      "3328 Kabupaten Tegal",
+      "2.333.586,00"
+    ],
+    [
+      "3329 Kabupaten Brebes",
+      "2.239.802,00"
+    ],
+    [
+      "3371 Kota Magelang",
+      "2.281.230,00"
+    ],
+    [
+      "3372 Kota Surakarta",
+      "2.416.560,00"
+    ],
+    [
+      "3373 Kota Salatiga",
+      "2.533.583,00"
+    ],
+    [
+      "3374 Kota Semarang",
+      "3.454.827,00"
+    ],
+    [
+      "3375 Kota Pekalongan",
+      "2.545.138,00"
+    ],
+    [
+      "3376 Kota Tegal",
+      "2.376.684,00"
+    ]
+  ]
+}

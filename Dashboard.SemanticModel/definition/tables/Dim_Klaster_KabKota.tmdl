@@ -1,0 +1,401 @@
+table Dim_Klaster_KabKota
+	lineageTag: 7307d7cd-7239-4c5e-9a42-97f32e64ba02
+
+	column Kode_BPS
+		dataType: int64
+		formatString: 0
+		lineageTag: ef15bd6a-a16c-459b-8625-dca28a4f8cc7
+		summarizeBy: none
+		sourceColumn: Kode_BPS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nama_KabKota
+		dataType: string
+		lineageTag: 1d2e3b8a-a7ca-424b-b82b-6d3f31aa1c63
+		summarizeBy: none
+		sourceColumn: Nama_KabKota
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipe_Wilayah
+		dataType: string
+		lineageTag: 520f965b-bbf0-48fa-817d-386c3a3bcea9
+		summarizeBy: none
+		sourceColumn: Tipe_Wilayah
+
+		annotation SummarizationSetBy = Automatic
+
+	column Eks_Karesidenan
+		dataType: string
+		lineageTag: c86ca963-fd1e-47a6-879e-84da942d282b
+		summarizeBy: none
+		sourceColumn: Eks_Karesidenan
+
+		annotation SummarizationSetBy = Automatic
+
+	column SI_Supply
+		dataType: double
+		lineageTag: 6cf09cbe-5aa4-4833-a13e-58f264499bf3
+		summarizeBy: none
+		sourceColumn: SI_Supply
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SI_Demand
+		dataType: double
+		lineageTag: edc1feb0-51b1-46dd-938b-ce3bff3c3811
+		summarizeBy: none
+		sourceColumn: SI_Demand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Y1_TPT_Terdidik
+		dataType: double
+		lineageTag: dc988df2-44c8-45f0-8cc2-e5fe4e74734c
+		summarizeBy: none
+		sourceColumn: Y1_TPT_Terdidik
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TPT_Menengah
+		dataType: double
+		lineageTag: ce3b51fe-3c0e-4f7d-bc7c-0085152f2b56
+		summarizeBy: none
+		sourceColumn: TPT_Menengah
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TPT_Tinggi
+		dataType: double
+		lineageTag: 58deb9bb-e8f6-4c79-a233-0416ba8c44bb
+		summarizeBy: none
+		sourceColumn: TPT_Tinggi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TPT_Dasar
+		dataType: double
+		lineageTag: 0c81d1dd-7df5-44b0-9f78-673fd8b28b2c
+		summarizeBy: none
+		sourceColumn: TPT_Dasar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TPT_Umum
+		dataType: double
+		lineageTag: 349c8525-a302-43d6-8ed8-4319afd285dc
+		summarizeBy: none
+		sourceColumn: TPT_Umum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TPAK
+		dataType: double
+		lineageTag: f3dc6e62-19be-4d12-821f-46aedc66b664
+		summarizeBy: none
+		sourceColumn: TPAK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RLS
+		dataType: double
+		lineageTag: eef3f9be-4ed8-4cc3-8515-d96d78608b2c
+		summarizeBy: none
+		sourceColumn: RLS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HLS
+		dataType: double
+		lineageTag: bc7fd9cd-2399-4a2d-89d4-321fe6b01910
+		summarizeBy: none
+		sourceColumn: HLS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column APS_16_18
+		dataType: double
+		lineageTag: 481d5e7f-7d79-4f5a-93bf-b52ab27ce267
+		summarizeBy: none
+		sourceColumn: APS_16_18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rasio_Vokasi_SMK
+		dataType: double
+		lineageTag: 6235f9b3-a8b6-49f9-a166-6767ce6df71c
+		summarizeBy: none
+		sourceColumn: Rasio_Vokasi_SMK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rasio_Vokasi_Tanpa_MA
+		dataType: double
+		lineageTag: 4a9a1a17-1964-4209-b541-30e35bca1eb4
+		summarizeBy: none
+		sourceColumn: Rasio_Vokasi_Tanpa_MA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pangsa_Murid_MA
+		dataType: double
+		lineageTag: 32de54c7-a58d-4ad7-9012-5b792cdb3265
+		summarizeBy: none
+		sourceColumn: Pangsa_Murid_MA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STR_SMK
+		dataType: double
+		lineageTag: d453a903-a8c2-4dc8-8477-ec453086ae0c
+		summarizeBy: none
+		sourceColumn: STR_SMK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Share_Modern_Sector
+		dataType: double
+		lineageTag: 79167192-028b-4446-9483-bcf262ede3b9
+		summarizeBy: none
+		sourceColumn: Share_Modern_Sector
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Share_Secondary_Sector
+		dataType: double
+		lineageTag: 60f2dfb7-cbaa-4b7f-a775-89995bd8887f
+		summarizeBy: none
+		sourceColumn: Share_Secondary_Sector
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Wage_to_UMK_Pct
+		dataType: double
+		lineageTag: 01820912-4d8c-4e4f-9da2-75b02be359ab
+		summarizeBy: none
+		sourceColumn: Wage_to_UMK_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PDRB_PerKapita_Ribu
+		dataType: double
+		lineageTag: 7b9b6387-0de1-45ca-a865-7af94f7a0c12
+		summarizeBy: none
+		sourceColumn: PDRB_PerKapita_Ribu
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Slope_TPT_Terdidik
+		dataType: double
+		lineageTag: 63a9c0da-fca4-478f-b145-aca3965d6c2a
+		summarizeBy: none
+		sourceColumn: Slope_TPT_Terdidik
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Slope_TPT_Umum
+		dataType: double
+		lineageTag: 79d4633c-6167-4746-9420-391012e8e80e
+		summarizeBy: none
+		sourceColumn: Slope_TPT_Umum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Slope_Rasio_Vokasi
+		dataType: double
+		lineageTag: b37d7630-32a4-41a3-9a13-edf994275afc
+		summarizeBy: none
+		sourceColumn: Slope_Rasio_Vokasi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Slope_Share_Modern
+		dataType: double
+		lineageTag: 44baf052-207b-48a9-a316-17c92a7834d8
+		summarizeBy: none
+		sourceColumn: Slope_Share_Modern
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mahalanobis_Classic_D2
+		dataType: double
+		lineageTag: 7b487ba9-b3bb-4585-9d74-214e6fe6f56a
+		summarizeBy: none
+		sourceColumn: Mahalanobis_Classic_D2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mahalanobis_MCD_D2
+		dataType: double
+		lineageTag: 27055336-cef2-4a99-b959-3ddaf238b1d4
+		summarizeBy: none
+		sourceColumn: Mahalanobis_MCD_D2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Outlier_Classic_Chi2
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 72b7e2be-4e2d-40e3-b152-048c7c129f74
+		summarizeBy: none
+		sourceColumn: Outlier_Classic_Chi2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outlier_Classic_Beta
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e8fe1a41-f472-4524-806d-ae3136473fb4
+		summarizeBy: none
+		sourceColumn: Outlier_Classic_Beta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outlier_Robust_MCD
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b691822c-f5b6-4dda-a151-23d6e8e3d8de
+		summarizeBy: none
+		sourceColumn: Outlier_Robust_MCD
+
+		annotation SummarizationSetBy = Automatic
+
+	column KMeans4_Raw
+		dataType: int64
+		formatString: 0
+		lineageTag: 0717f6f3-dfa1-4f1b-9a41-ba12516b0033
+		summarizeBy: none
+		sourceColumn: KMeans4_Raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column Klaster_ID
+		dataType: string
+		lineageTag: 27a66c7e-23b4-47e1-b001-036b382ba8c7
+		summarizeBy: none
+		sourceColumn: Klaster_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nama_Profil_Klaster
+		dataType: string
+		lineageTag: c92991e1-65bb-47e5-be7f-330f9432b53d
+		summarizeBy: none
+		sourceColumn: Nama_Profil_Klaster
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nama_Medoid_Rujukan
+		dataType: string
+		lineageTag: 92872f4f-d78c-4427-9634-2851b4df3218
+		summarizeBy: none
+		sourceColumn: Nama_Medoid_Rujukan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Medoid
+		dataType: string
+		lineageTag: 01f95349-d372-452d-9f33-027798f0e4cb
+		summarizeBy: none
+		sourceColumn: Is_Medoid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kuadran_Supply_Demand
+		dataType: string
+		lineageTag: d89ac624-0662-48e9-bb36-495a56b61977
+		summarizeBy: none
+		sourceColumn: Kuadran_Supply_Demand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rekomendasi_Disdik
+		dataType: string
+		lineageTag: 2d9a978e-7ed0-4571-9f48-ced34b9da6a8
+		summarizeBy: none
+		sourceColumn: Rekomendasi_Disdik
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rekomendasi_Disnaker
+		dataType: string
+		lineageTag: 932a2bc8-50d1-44e5-be02-c49c630e6bca
+		summarizeBy: none
+		sourceColumn: Rekomendasi_Disnaker
+
+		annotation SummarizationSetBy = Automatic
+
+	column u_i_REM
+		dataType: double
+		lineageTag: 9d5b2302-8f02-4e4c-b021-6a1e2c9b5302
+		summarizeBy: sum
+		sourceColumn: u_i_REM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Klaster_KabKota = m
+		mode: import
+		source =
+				let
+				    Sumber = Excel.Workbook(File.Contents("C:\Users\Satria Musthofa Azmi\Downloads\LOMBA Data Slayer\Master_Dataset_DAC_Jateng.xlsx"), null, true),
+				    Dim_Klaster_KabKota_Sheet = Sumber{[Item="Dim_Klaster_KabKota",Kind="Sheet"]}[Data],
+				    #"Header yang Ditingkatkan" = Table.PromoteHeaders(Dim_Klaster_KabKota_Sheet, [PromoteAllScalars=true]),
+				    #"Jenis yang Diubah" = Table.TransformColumnTypes(#"Header yang Ditingkatkan",{{"Kode_BPS", Int64.Type}, {"Nama_KabKota", type text}, {"Tipe_Wilayah", type text}, {"Eks_Karesidenan", type text}, {"SI_Supply", type number}, {"SI_Demand", type number}, {"Y1_TPT_Terdidik", type number}, {"TPT_Menengah", type number}, {"TPT_Tinggi", type number}, {"TPT_Dasar", type number}, {"TPT_Umum", type number}, {"TPAK", type number}, {"RLS", type number}, {"HLS", type number}, {"APS_16_18", type number}, {"Rasio_Vokasi_SMK", type number}, {"Rasio_Vokasi_Tanpa_MA", type number}, {"Pangsa_Murid_MA", type number}, {"STR_SMK", type number}, {"Share_Modern_Sector", type number}, {"Share_Secondary_Sector", type number}, {"Wage_to_UMK_Pct", type number}, {"PDRB_PerKapita_Ribu", type number}, {"Slope_TPT_Terdidik", type number}, {"Slope_TPT_Umum", type number}, {"Slope_Rasio_Vokasi", type number}, {"Slope_Share_Modern", type number}, {"Mahalanobis_Classic_D2", type number}, {"Mahalanobis_MCD_D2", type number}, {"Outlier_Classic_Chi2", type logical}, {"Outlier_Classic_Beta", type logical}, {"Outlier_Robust_MCD", type logical}, {"KMeans4_Raw", Int64.Type}, {"Klaster_ID", type text}, {"Nama_Profil_Klaster", type text}, {"Nama_Medoid_Rujukan", type text}, {"Is_Medoid", type text}, {"Kuadran_Supply_Demand", type text}, {"Rekomendasi_Disdik", type text}, {"Rekomendasi_Disnaker", type text}, {"u_i_REM", type number}})
+				in
+				    #"Jenis yang Diubah"
+
+	annotation PBI_ResultType = Table
+

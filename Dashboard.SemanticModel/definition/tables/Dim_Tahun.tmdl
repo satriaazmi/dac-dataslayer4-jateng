@@ -1,0 +1,42 @@
+table Dim_Tahun
+	lineageTag: ac6897e7-3e04-4128-bfea-f49b14a74d55
+
+	column Tahun
+		dataType: int64
+		formatString: 0
+		lineageTag: d219578b-21c8-439b-8893-f1f74f7a7b31
+		summarizeBy: none
+		sourceColumn: Tahun
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tahun_Teks
+		dataType: int64
+		formatString: 0
+		lineageTag: f3b678c1-bcaf-4e51-ac9a-1dd4f724482d
+		summarizeBy: none
+		sourceColumn: Tahun_Teks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fase_Ekonomi
+		dataType: string
+		lineageTag: 7e5b20d6-b777-4747-a133-5d69e422c32a
+		summarizeBy: none
+		sourceColumn: Fase_Ekonomi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Tahun = m
+		mode: import
+		source =
+				let
+				    Sumber = Excel.Workbook(File.Contents("C:\Users\Satria Musthofa Azmi\Downloads\LOMBA Data Slayer\Master_Dataset_DAC_Jateng.xlsx"), null, true),
+				    Dim_Tahun_Sheet = Sumber{[Item="Dim_Tahun",Kind="Sheet"]}[Data],
+				    #"Header yang Ditingkatkan" = Table.PromoteHeaders(Dim_Tahun_Sheet, [PromoteAllScalars=true]),
+				    #"Jenis yang Diubah" = Table.TransformColumnTypes(#"Header yang Ditingkatkan",{{"Tahun", Int64.Type}, {"Tahun_Teks", Int64.Type}, {"Fase_Ekonomi", type text}})
+				in
+				    #"Jenis yang Diubah"
+
+	annotation PBI_ResultType = Table
+

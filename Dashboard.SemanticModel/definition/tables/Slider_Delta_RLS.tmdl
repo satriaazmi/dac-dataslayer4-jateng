@@ -1,0 +1,14 @@
+table Slider_Delta_RLS
+	lineageTag: 06b9d5a6-5305-4234-9ef8-1562e78c2b23
+
+	column Value
+		dataType: double
+		lineageTag: e495888d-7bb9-4bdb-8bf7-a2aa8b3b9de7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Slider_Delta_RLS = calculated
+		mode: import
+		source = GENERATESERIES(-0.5, 2.0, 0.1)
+

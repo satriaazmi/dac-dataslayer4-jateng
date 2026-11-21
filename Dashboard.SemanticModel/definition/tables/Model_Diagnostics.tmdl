@@ -1,0 +1,68 @@
+table Model_Diagnostics
+	lineageTag: 18538946-f54d-4c1b-bbf6-84b566934371
+
+	column Kategori_Uji
+		dataType: string
+		lineageTag: 39fcd0af-d710-4452-bdb3-5cd720f518e6
+		summarizeBy: none
+		sourceColumn: Kategori_Uji
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nama_Uji
+		dataType: string
+		lineageTag: a10ae3e3-dc90-48c7-a8b4-d4f6593855f6
+		summarizeBy: none
+		sourceColumn: Nama_Uji
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statistik_Uji
+		dataType: double
+		lineageTag: ffa3dc10-71d4-4e36-8be5-17f3a0260472
+		summarizeBy: sum
+		sourceColumn: Statistik_Uji
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Derajat_Bebas
+		dataType: string
+		lineageTag: eb2c7875-619e-47f5-9377-5496cf8a398c
+		summarizeBy: none
+		sourceColumn: Derajat_Bebas
+
+		annotation SummarizationSetBy = Automatic
+
+	column P_Value
+		dataType: double
+		lineageTag: 78062e8e-8491-4ce0-9919-bdf1a12c55f2
+		summarizeBy: sum
+		sourceColumn: P_Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Keputusan_Statistik
+		dataType: string
+		lineageTag: 246112a5-3d59-42a0-8eb5-ecddb295e082
+		summarizeBy: none
+		sourceColumn: Keputusan_Statistik
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Model_Diagnostics = m
+		mode: import
+		source =
+				let
+				    Sumber = Excel.Workbook(File.Contents("C:\Users\Satria Musthofa Azmi\Downloads\LOMBA Data Slayer\Master_Dataset_DAC_Jateng.xlsx"), null, true),
+				    Model_Diagnostics_Sheet = Sumber{[Item="Model_Diagnostics",Kind="Sheet"]}[Data],
+				    #"Header yang Ditingkatkan" = Table.PromoteHeaders(Model_Diagnostics_Sheet, [PromoteAllScalars=true]),
+				    #"Jenis yang Diubah" = Table.TransformColumnTypes(#"Header yang Ditingkatkan",{{"Kategori_Uji", type text}, {"Nama_Uji", type text}, {"Statistik_Uji", type number}, {"Derajat_Bebas", type text}, {"P_Value", type number}, {"Keputusan_Statistik", type text}})
+				in
+				    #"Jenis yang Diubah"
+
+	annotation PBI_ResultType = Table
+

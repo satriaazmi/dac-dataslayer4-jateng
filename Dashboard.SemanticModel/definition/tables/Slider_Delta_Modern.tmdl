@@ -1,0 +1,14 @@
+table Slider_Delta_Modern
+	lineageTag: b4236760-c7db-48e2-82ff-f12c1fb9e94e
+
+	column Value
+		dataType: double
+		lineageTag: 1b7ca31b-6ca6-482a-9fd5-3c97c674121e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Slider_Delta_Modern = calculated
+		mode: import
+		source = GENERATESERIES(-10.0, 20.0, 1.0)
+

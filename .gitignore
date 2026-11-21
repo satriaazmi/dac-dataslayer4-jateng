@@ -1,0 +1,21 @@
+# Power BI local cache & user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Local backups, empty scratch folders, & redundant raw xlsx with 260+ char filenames (all raw data is in artifacts/raw_bps/*.json)
+artifacts/backup_definition/
+artifacts/backup_Master_Dataset_DAC_Jateng.xlsx
+artifacts/raw_bps/official_bps_files/
+Prototoype Team/
+
+# Python / Jupyter / Office temporary files
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+~$*.xlsx
+~$*.docx
+~$*.pptx
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

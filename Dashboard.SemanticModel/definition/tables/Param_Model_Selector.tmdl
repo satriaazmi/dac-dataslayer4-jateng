@@ -1,0 +1,46 @@
+table Param_Model_Selector
+	lineageTag: 1c461d28-f20f-4354-886e-a5250a96ed99
+
+	column Model_ID
+		dataType: string
+		lineageTag: cf525a68-c630-4539-b83e-1f0513df3e50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Model_ID]
+
+	column Nama_Model_UI
+		dataType: string
+		lineageTag: c3e9cf58-b59d-463a-b935-652857dbe464
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nama_Model_UI]
+
+	column Deskripsi_Singkat
+		dataType: string
+		lineageTag: 74b5cde6-37f5-472a-badd-aa49bd8dcd0c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Deskripsi_Singkat]
+
+	column Urutan
+		dataType: int64
+		formatString: 0
+		lineageTag: a0de0508-abc4-4323-b5b5-a02468f813f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Urutan]
+
+	partition Param_Model_Selector = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Model_ID", STRING,
+				    "Nama_Model_UI", STRING,
+				    "Deskripsi_Singkat", STRING,
+				    "Urutan", INTEGER,
+				    {
+				        {"REM_Time_Clustered_Utama", "1. REM + Time Dummies (Entity-Clustered SE) [Model Utama]", "Model terpilih dari Uji Chow (p<0,001) & Uji Hausman (p=0,618); R² Overall 48,7%, Between 49,9%, Within 46,2%.", 1},
+				        {"REM_Time_Interaksi_Moderasi", "2. REM + Time Dummies Moderasi (SMK x Non-Pertanian)", "Menguji efek interaksi porsi siswa SMK dengan pangsa pekerja non-pertanian (p = 0,034).", 2}
+				    }
+				)
+
