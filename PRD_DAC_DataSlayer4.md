@@ -1,288 +1,204 @@
-# Product Requirements Document (PRD) Final
-## Dashboard Analytics Competition (DAC) Data Slayer 4.0
+# Product Requirements Document (PRD) - Edisi Final Terpadu (Data Bersih & Eksekusi Native Power BI)
+## Dashboard Analytics Competition (DAC) Data Slayer 4.0 - Sub-Tema 4 Jawa Tengah
 
 ---
 
-## 1. Identitas Proyek dan Keputusan Kunci Tim
+## 1. Identitas Proyek & Keputusan Metodologi Terkunci
 
-| Parameter Proyek | Keputusan Terkunci |
+| Parameter Proyek | Spesifikasi Terkunci (Versi Final Sinkron) |
 | :--- | :--- |
 | **Nama Kompetisi** | Dashboard Analytics Competition (DAC) - Data Slayer 4.0 |
 | **Penyelenggara** | Himpunan Mahasiswa Sains Data (HMSD) Telkom University Purwokerto & Pojok Statistik |
 | **Tema Utama Resmi (Guidebook Hal. 2)** | *Smart Educational Visualization for Human Capital: Mengembangkan Dashboard yang Inklusif, Adaptif, dan Solutif* |
 | **Sub-Tema Terpilih** | **Sub-Tema 4: Pendidikan untuk Masa Depan Dunia Kerja** |
 | **Bobot Rubrik Penyisihan (Hal. 6)** | **Kesesuaian Tema & Informasi (30%)**, **Desain & Visualisasi (30%)**, dan **Analisis Data (40%)** |
-| **Judul Kerja Riset & Dashboard** | *Membedah Paradoks Pengangguran Terdidik dan Ketidaksesuaian Keahlian (Skill Mismatch) di 35 Kabupaten/Kota Provinsi Jawa Tengah* |
+| **Judul Riset & Dashboard** | *Mengapa Lulusan SMA/SMK dan Kuliah di Jawa Tengah Sulit Terserap Kerja? Pemetaan Klaster K-Medoids (PAM) & Simulasi Kebijakan Panel di 35 Kabupaten/Kota* |
 | **Lokus & Unit Analisis** | **35 Kabupaten/Kota di Provinsi Jawa Tengah** (29 Kabupaten dan 6 Kota Otonom) |
-| **Rentang Waktu Panel** | 5 Tahun Terakhir (2020-2024 / 2021-2025 sesuai rilis penuh tahunan kabupaten/kota pada Sakernas Agustus dan Susenas Maret, menghasilkan $\displaystyle N \times T = 35 \times 5 = 175$ baris observasi panel seimbang) |
-| **Sumber Data Utama** | Portal Resmi Badan Pusat Statistik Provinsi Jawa Tengah (`https://jateng.bps.go.id`) |
-| **Platform & Deliverables Penyisihan** | **Microsoft Power BI Desktop**: Berkas `DAC_NamaTim.zip` (< 100 MB, berisi `.pbix`, `Master_Dataset_DAC_Jateng.xlsx`, dan `README_Akses_Juri.txt` dengan tautan *Publish to Web*) + `DAC_NamaTim.pdf` (ekspor visual dashboard). **Catatan Penting Guidebook Hal. 5-6**: Paper Analisis baru dikumpulkan di Babak Final (1-7 Des 2026) menggunakan template `https://data-slayer.com/paper` bagi Top 10, sehingga kanvas dashboard wajib 100% *self-explanatory*. |
-| **Spesifikasi Kanvas** | **1900 x 1100 piksel (Custom Page Size)**, tepat **2 Halaman (2 Views)** terhubung tombol navigasi + Watermark resmi (`https://data-slayer.com/watermark`) |
-| **Metode Analisis Inti** | 1. **K-Means Clustering (`k = 4`, `StandardScaler`)** pada 4 fitur komposit bersih 5 tahun (Silhouette `0,3598`, DBI `0,9227`, didampingi deteksi pola ekstrem *Robust Mahalanobis MCD* & daerah percontohan terdekat centroid)<br>2. **1 Model Tunggal Regresi Data Panel (`REM + Time Dummies`)** dengan **Entity-Clustered Robust SE (Arellano)** (terpilih lewat 2 uji: Uji Chow & Uji Hausman) + uji interaksi moderasi SMK x non-pertanian, terintegrasi ke **Simulator Skenario Kebijakan Pendidikan (3 tuas)** |
+| **Rentang Waktu Panel** | **Panel Seimbang 5 Tahun: 2020-2024** ($\displaystyle N \times T = 35 \times 5 = 175$ baris bersih, 0 nilai kosong) + **Snapshot Makro 2025** (`Macro_2025_Snapshot`, 35 baris dengan TPT per jenjang 2025 dibiarkan kosong `NaN` sesuai rilis BPS) |
+| **Sumber Data Utama** | Portal Resmi Badan Pusat Statistik Provinsi Jawa Tengah (`https://jateng.bps.go.id`), seluruh berkas mentah JSON tersimpan di `artifacts/raw_bps/` |
+| **Arsitektur File & Deliverables** | **Microsoft Power BI Desktop** ([Dashboard_DAC_Jateng.pbix](Dashboard_DAC_Jateng.pbix)) + [Master_Dataset_DAC_Jateng.xlsx](Master_Dataset_DAC_Jateng.xlsx) (**6 Sheet**) + [Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb](Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb) (reproduksi penuh dari nol) + [Prototype_Dashboard_DAC_Jateng.html](Prototype_Dashboard_DAC_Jateng.html) + `README_Akses_Juri.txt` dalam `DAC_NamaTim.zip` (< 100 MB) + `DAC_NamaTim.pdf` + **Surat Orisinalitas Karya**. |
+| **Spesifikasi Kanvas & Watermark** | **1900 x 1100 piksel**, tepat **2 Halaman Utama** berpola **2x3** (Halaman 1 memakai baris atas asimetris dengan Peta sebagai *spotlight* tengah; Halaman 2 memakai grid 2x3 simetris) + Latar Belakang `Watermark_Presisi_1900x1100.png` (`Kesesuaian gambar: Pas`, `Transparansi: 0%`). |
+| **Metode Statistik Terkunci** | 1. **Audit Data & Pembersihan**: Eksklusi Tabel BPS 2695 (`TK_Industri` & `Unit_Industri` yang melonjak 5,75x dan berosilasi 10x tanpa catatan metodologi) + koreksi label `Pekerja_Sektor_Sekunder` (Tabel 1879) + koreksi penyebut `Rasio_Vokasi_SMK` memasukkan Madrasah Aliyah (MA).<br>2. **Deteksi Pencilan *Robust MCD* + Klasterisasi K-Medoids (PAM, $\displaystyle k = 4$, `StandardScaler`)**: Menjaga ketahanan pusat klaster (*Medoid* nyata) terhadap **7 daerah berpola ekstrem** hasil MCD (`Silhouette = 0,3122`, `DBI = 0,9476`, `CH = 23,07`).<br>3. **Regresi Data Panel (1 Model Utama di Kanvas + 5 Spesifikasi Ketahanan di Excel)**: Uji Chow ($\displaystyle p = 5{,}55 \times 10^{-16}$) dan Uji Hausman ($\displaystyle p = 0{,}6182$) mengunci **1 model utama di kanvas**: **`REM + Time Dummies` dengan *Entity-Clustered Robust SE (Arellano)*** (`R2 Overall = 48,7%`, `Between = 49,9%`, `Within = 46,2%`), disertai **uji interaksi moderasi Vokasi x Pekerja Non-Pertanian** ($\displaystyle p = 0{,}0338$) dan **3 tuas simulator pendidikan murni** ber-CI 95% eksak (`3x3` matriks kovarians). Lima model pembanding ketahanan (`REM_Time_Interaksi_Moderasi`, `TWFE_Clustered`, `FEM1_Clustered`, `CEM_Time_Clustered`, `TWFE_TPT_Umum`) tetap disimpan di Excel memakai konvensi $\displaystyle R^2$ **Stata `xtreg, fe`** dan $\displaystyle R^2_{\text{LSDV}}$ inklusif. |
 
-### Komposisi Tim dan Peran Utama
-1. **Satria Musthofa 'Azmi (Lead Data Engineer & Econometrician)**: Bertanggung jawab atas ekstraksi tabel resmi `jateng.bps.go.id`, pembersihan dan penyusunan panel $35 \times 5$, rekayasa fitur (*feature engineering*), uji diagnostik outlier (*Robust MCD*) dan pemodelan *Clustering* (K-Means vs K-Medoids), estimasi Regresi Data Panel (termasuk *Two-Way Fixed Effects* & model interaksi moderasi) di Python/R, serta penyusunan tabel parameter koefisien dan standar error untuk rumus DAX di Power BI.
-2. **Jatni (Lead Power BI Developer & UI/UX Designer)**: Bertanggung jawab atas tata letak kanvas 1900 x 1100 piksel (2 halaman) menggunakan latar `.svg` ringan dari Figma, pemetaan spasial 35 Kabupaten/Kota Jawa Tengah (menggunakan *Azure Maps GeoJSON* / *Deneb TopoJSON embedded* agar tidak terkendala fitur *Preview Shape Map*), pembuatan ukuran (*measures*) DAX dengan rentang interval kepercayaan 95%, publikasi tautan *Publish to Web*, serta ekspor `DAC_NamaTim.pdf`.
-3. **Dzaky (Lead Domain Researcher, Policy Analyst & Technical Copywriter)**: Pada Babak Penyisihan bertanggung jawab penuh merancang **micro-copywriting kanvas dashboard yang self-explanatory** (subjudul analitis, *callout box* metodologi, narasi *insight* otomatis, dan matriks rekomendasi operasional di Sheet 2), karena juri penyisihan hanya menilai kanvas dashboard tanpa paper terpisah. Pada Babak Final (Top 10), memimpin penulisan Paper Analisis di template resmi panitia dan dek presentasi final.
----
-
-## 2. Rumusan Masalah, Tujuan Riset, dan Hipotesis Penelitian
-
-### 2.1 Fenomena dan Latar Belakang Masalah
-Peningkatan indikator pendidikan dasar dan menengah di Provinsi Jawa Tengah, yang tercermin dari kenaikan Rata-rata Lama Sekolah (RLS), Harapan Lama Sekolah (HLS), serta masifnya jumlah Sekolah Menengah Kejuruan (SMK), belum diikuti oleh penurunan pengangguran terdidik secara merata di 35 kabupaten/kota. Lulusan pendidikan menengah atas (SMA/SMK/MA) dan perguruan tinggi (Diploma/Sarjana) justru mendominasi komposisi pengangguran terbuka di banyak daerah, terutama di wilayah perkotaan dan kabupaten penyangga industri.
-
-Fenomena ini mengindikasikan adanya ketidakseimbangan struktural antara sisi penawaran tenaga kerja terdidik (*educational supply*) dan sisi permintaan pasar kerja formal (*labor demand*). Di satu sisi, proporsi siswa vokasi (SMK) tinggi di sejumlah kabupaten, namun struktur ekonomi lokal masih bertumpu pada sektor primer atau informal dengan daya serap industri pengolahan yang terbatas. Di sisi lain, kesenjangan antara upah riil pekerja formal terhadap Upah Minimum Kabupaten/Kota (UMK) turut memengaruhi keputusan angkatan kerja terdidik dalam memasuki pasar kerja (*reservation wage effect*).
-
-### 2.2 Pertanyaan Penelitian (Research Questions)
-1. **RQ1 (Tipologi Spasial & Kewilayahan)**: Bagaimana pengelompokan 35 kabupaten/kota di Provinsi Jawa Tengah berdasarkan karakteristik kesiapan pendidikan vokasi/menengah-tinggi dan daya serap sektor kerja formal?
-2. **RQ2 (Determinan Ekonometrika Panel)**: Seberapa besar pengaruh rasio pendidikan vokasi (SMK), angka partisipasi sekolah menengah-tinggi, pangsa penyerapan tenaga kerja industri-jasa, dan rasio upah formal terhadap tingkat pengangguran terdidik di Jawa Tengah selama periode 5 tahun terakhir?
-3. **RQ3 (Simulasi Intervensi Kebijakan)**: Kebijakan intervensi variabel mana yang paling efektif menurunkan tingkat pengangguran terdidik pada masing-masing klaster kabupaten/kota jika disimulasikan secara kuantitatif?
-
-### 2.3 Hipotesis Statistik (Regresi Data Panel)
-- **Hipotesis 1 ($H_1$ - Efek Vokasi dan Struktur Industri)**: Proporsi siswa SMK terhadap total siswa menengah atas (`Rasio_Vokasi`) berpengaruh negatif terhadap tingkat pengangguran terdidik apabila diiringi oleh kapasitas serapan tenaga kerja industri pengolahan yang memadai.
-- **Hipotesis 2 ($H_2$ - Efek Daya Serap Sektor Formal dan Upah)**: Pangsa tenaga kerja sektor industri-jasa modern serta rasio rata-rata upah pekerja formal terhadap UMK (`Wage_to_UMK_Ratio`) berpengaruh signifikan dalam menekan persentase pengangguran terdidik di tingkat kabupaten/kota.
-- **Hipotesis 3 ($H_3$ - Efek Transisi Pendidikan Menengah-Tinggi)**: Peningkatan Rata-rata Lama Sekolah (RLS) dan Angka Partisipasi Sekolah usia 16-23 tahun tanpa pertumbuhan lapangan kerja formal yang sebanding berkorelasi positif dengan tumpukan pengangguran terdidik jangka pendek (*credential inflation / queuing effect*).
+### Komposisi Tim & Pembagian Tugas
+1. **Satria Musthofa 'Azmi (Lead Data Engineer & Econometrician)**: Ekstraksi JSON resmi `jateng.bps.go.id`, audit anomali data mentah, pembangunan notebook reproduksi dari nol ber-`assert` ([Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb](Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb)), kompilasi workbook 6 *sheet* ([Master_Dataset_DAC_Jateng.xlsx](Master_Dataset_DAC_Jateng.xlsx)), dan sinkronisasi prototipe interaktif ([Prototype_Dashboard_DAC_Jateng.html](Prototype_Dashboard_DAC_Jateng.html)).
+2. **Jatni (Lead Power BI Developer & UI/UX Designer)**: Refresh sumber data dan pembaruan DAX di [Dashboard_DAC_Jateng.pbix](Dashboard_DAC_Jateng.pbix) sesuai dataset bersih, pembangunan **100% Visualisasi Native Power BI** pada kanvas `1900 x 1100 px` mengikuti koordinat *Safe Zone* Bagian 6, sinkronisasi *slicer*, publikasi *Publish to Web*, dan ekspor `DAC_NamaTim.pdf`.
+3. **Dzaky (Lead Domain Researcher, Policy Analyst & Copywriter)**: Penyuntingan bahasa kanvas agar mudah dicerna pembaca non-teknis (tanpa jargon statistik berlebih), penyusunan rekomendasi operasional Dinas Pendidikan Provinsi vs Disnaker/Bappeda Kab/Kota, penyiapan `README_Akses_Juri.txt` + Surat Orisinalitas, serta penulisan Paper Final Top 10.
 
 ---
 
-## 3. Katalog Lengkap Dataset Resmi BPS Jawa Tengah (`jateng.bps.go.id`) - Edisi Rilis Terbaru (s.d. 2025/2026)
+## 2. Rumusan Masalah, Audit Data, & Sintesis Temuan Empiris
 
-Sesuai aturan kompetisi (nilai keaslian dan kecocokan dataset 15% serta analisis data 40%), seluruh data wajib diunduh langsung dari portal resmi Badan Pusat Statistik Provinsi Jawa Tengah (`https://jateng.bps.go.id`) tanpa menggunakan angka sintetis. Jendela panel utama dikunci pada **5 Tahun Terakhir (2021-2025, atau 2020-2024 jika ada indikator penyerta yang belum rilis untuk 2025)**.
+### 2.1 Pertanyaan Penelitian (Research Questions)
+1. **RQ1 (Pemetaan Kondisi & Tipologi Wilayah)**: Bagaimana pengelompokan 35 kabupaten/kota di Jawa Tengah berdasarkan kesiapan pendidikan (`SI_Supply`), serapan dan upah pasar kerja (`SI_Demand`), porsi siswa SMK terkoreksi MA (`Rasio_Vokasi_SMK`), dan tingkat pengangguran terdidik (`Y1_TPT_Terdidik`)?
+2. **RQ2 (Faktor Pemicu & Efek Moderasi)**: Faktor pendidikan dan struktur ekonomi mana yang paling kuat menggerakkan pengangguran terdidik di Jawa Tengah, dan bagaimana dampak penambahan siswa SMK berubah seiring tingginya porsi pekerja non-pertanian di suatu daerah?
+3. **RQ3 (Simulasi Kebijakan Pendidikan)**: Seberapa besar penurunan pengangguran terdidik yang dapat dicapai melalui 3 tuas kebijakan pendidikan (`RLS`, `APS 16-18`, dan penataan ulang porsi `SMK`) pada tiap kelompok daerah dengan rentang keyakinan 95%?
 
-### 3.1 Variabel Target / Dependen ($Y$)
+### 2.2 Keputusan Audit Data (Transparan & Terverifikasi)
+- **Eksklusi Tabel BPS 2695 (`TK_Industri` & `Unit_Industri`)**: Data mentah menunjukkan lonjakan total tenaga kerja industri 5,75 kali lipat dalam 5 tahun (644 ribu jiwa di 2020 menjadi 3,70 juta jiwa di 2025) serta anomali lompatan 10x berulang pada jumlah unit industri di banyak kabupaten. Variabel ini dikeluarkan dari `SI_Demand` dan seluruh estimasi panel.
+- **Koreksi Label Sektor Sakernas (Tabel 1879)**: Variabel pekerja sektor sekunder diberi nama akurat `Pekerja_Sektor_Sekunder` dan `Share_Secondary_Sector` (mencakup pertambangan, manufaktur, listrik/gas, air/limbah, dan konstruksi).
+- **Koreksi Bias Madrasah Aliyah (MA)**: Memasukkan murid MA (rata-rata 13,24%) ke penyebut (`SMK + SMA + MA`) menurunkan porsi siswa SMK dari 64,38% (bias naik) menjadi **55,99%**. Di daerah berbasis pesantren seperti Kudus (MA 34%) dan Demak (MA 30%), koreksi ini mengubah porsi SMK hingga 16-22 poin.
+- **Transparansi Bobot `Y1_TPT_Terdidik` & Snapshot 2025**: Karena BPS Jateng belum memublikasikan tabulasi jumlah angkatan kerja per jenjang pendidikan di level kabupaten/kota, `Y1_TPT_Terdidik` dibobot memakai proksi `APS_16_18` (2020-2024) dan `APS_19_23` (rilis 2025). Pada `Macro_2025_Snapshot`, kolom TPT menurut jenjang pendidikan (`TPT_Dasar`, `TPT_Menengah`, `TPT_Tinggi`, `Y1_TPT_Terdidik`) dibiarkan kosong (`NaN`, 35/35) agar tidak menimbulkan angka 0 palsu.
 
-| Kode Variabel | Nama Variabel Operasional | Nama Tabel Dinamis Resmi di `jateng.bps.go.id` | Tautan Resmi BPS Jawa Tengah (Terbaru) |
-| :--- | :--- | :--- | :--- |
-| **`Y1_TPT_Terdidik`** | Persentase Pengangguran Terbuka Lulusan SMA/SMK dan Perguruan Tinggi per Kab/Kota (%) | *Persentase Pengangguran Menurut Kabupaten/Kota dan Tingkat Pendidikan di Provinsi Jawa Tengah* (Tabel Dinamis `/2/`) | `https://jateng.bps.go.id/id/statistics-table/2/MTg2NiMy/persentase-pengangguran-menurut-kabupaten-kota-dan-tingkat-pendidikan-di-provinsi-jawa-tengah.html` |
-| **`Y2_TPT_Umum`** | Tingkat Pengangguran Terbuka (TPT) Umum Menurut Kabupaten/Kota (%) | *Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten/Kota di Provinsi Jawa Tengah* (Tabel Dinamis `/2/`) | `https://jateng.bps.go.id/id/statistics-table/2/NjQjMg==/tingkat-pengangguran-terbuka--tpt--menurut-kabupaten-kota-di-provinsi-jawa-tengah.html` |
-| **`Y2_TPAK`** | Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Kabupaten/Kota (%) | *Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Kabupaten/Kota di Provinsi Jawa Tengah* (Gunakan parameter `?year=2021` s.d. `?year=2025`) | `https://jateng.bps.go.id/id/statistics-table/3/V2pOVWJWcHJURGg0U2pONFJYaExhVXB0TUhacVFUMDkjMw==/tingkat-pengangguran-terbuka--tpt--dan-tingkat-partisipasi-angkatan-kerja--tpak--menurut-kabupaten-kota-di-provinsi-jawa-tengah--2021.html?year=2023` |
-| **`Y3_TPT_Makro_Didik`** | TPT Provinsi Menurut Tingkat Pendidikan yang Ditamatkan dan Jenis Kelamin (%) | *Tingkat Pengangguran Terbuka (TPT) Menurut Tingkat Pendidikan yang Ditamatkan dan Jenis Kelamin di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/2/MjMzOSMy/tingkat-pengangguran-terbuka--tpt--menurut-tingkat-pendidikan-yang-ditamatkan-dan-jenis-kelamin-di-provinsi-jawa-tengah.html` |
+### 2.3 Temuan Empiris Kunci (Acuan Copywriting Kanvas)
 
-### 3.2 Variabel Independen Dimensi Penawaran Pendidikan / *Educational Supply* ($X_1 \dots X_4$)
+#### A. Pencilan Multivariat *Robust MCD* & 4 Kelompok K-Medoids (PAM, $\displaystyle k = 4$)
+- **Alasan Memakai PAM (K-Medoids) pada Data Bersih**: Jarak Mahalanobis Klasik gagal mendeteksi pencilan (0 daerah, *masking effect*), sedangkan **Robust MCD** ($\displaystyle \chi^2_{4; 0{,}975} = 11{,}1433$) menemukan **7 daerah berpola ekstrem**: `Kab. Cilacap` (29,37), `Kab. Brebes` (23,20), `Kota Magelang` (17,44), `Kab. Demak` (17,38), `Kota Semarang` (15,95), `Kota Salatiga` (14,83), dan `Kab. Tegal` (13,80). Karena terdapat 7 pencilan struktural, **K-Medoids (PAM)** (`StandardScaler`) dikunci agar pusat setiap kelompok berupa **kabupaten/kota nyata (*Medoid*)** yang kebal terhadap tarikan pencilan. Setelah pembersihan `X6`, kualitas partisi PAM melonjak dari Silhouette `0,2385` menjadi **`0,3122`** dengan **`DBI = 0,9476`** (< 1,0) dan **`CH = 23,07`**.
 
-| Kode Variabel | Nama Variabel Operasional | Nama Tabel Resmi di `jateng.bps.go.id` | Tautan Resmi BPS Jawa Tengah (Terbaru) |
-| :--- | :--- | :--- | :--- |
-| **`X1_RLS`** | Rata-rata Lama Sekolah (Tahun) | *[Indikator Strategis] [IPM] Rata-rata Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/2/MjQxNCMy/-indikator-strategis---ipm--rata-rata-lama-sekolah--menurut-kabupaten-kota-di-provinsi-jawa-tengah.html` |
-| **`X2_HLS`** | Angka Harapan Lama Sekolah (Tahun) | *Angka Harapan Lama Sekolah Menurut Kabupaten/Kota di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/2/MjMyNCMy/angka-harapan-lama-sekolah-menurut-kabupaten-kota-di-provinsi-jawa-tengah.html` |
-| **`X3_APS_16_18`** & **`X3_APS_19_23`** | Angka Partisipasi Sekolah Kelompok Umur 16-18 Tahun dan 19-23 Tahun (%) | *Angka Partisipasi Sekolah (APS) Menurut Kabupaten/Kota dan Kelompok Umur (Persen)* | `https://jateng.bps.go.id/id/statistics-table/2/MzYxMiMy/angka-partisipasi-sekolah-aps-menurut-kabupaten-kota-dan-kelompok-umur-persen.html` |
-| **`X4_Data_SMK`** | Jumlah Sekolah, Guru, dan Murid SMK Menurut Kabupaten/Kota (s.d. 2025/2026) | *Jumlah Satuan Pendidikan, Kepala Sekolah dan Guru, serta Peserta Didik SMK Menurut Kabupaten/Kota* & Tabel Dinamis *Jumlah Murid SMK Menurut Status Sekolah dan Kabupaten/Kota* | 1. `https://jateng.bps.go.id/id/statistics-table/3/TVU5MFYwMVlaMFJ4ZW5obWJGZHNVMjFpVUhoMlp6MDkjMw==/jumlah-sekolah--guru--dan-murid-sekolah-menengah-kejuruan--smk--di-bawah-kementerian-pendidikan--kebudayaan--riset--dan-teknologi-menurut-kabupaten-kota-di-provinsi-jawa-tengah--2023.html?year=2023`<br>2. `https://jateng.bps.go.id/id/statistics-table/2/MjA4OSMy/jumlah-murid-sekolah-menengah-kejuruan-smk-di-bawah-kementerian-pendidikan-kebudayaan-riset-dan-teknologi-menurut-status-sekolah-dan-kabupaten-kota-di-provinsi-jawa-tengah.html` |
-| **`X4_Data_SMA`** | Jumlah Sekolah, Guru, Murid, dan Rasio Murid-Guru SMA Menurut Kabupaten/Kota (s.d. 2025/2026) | *Jumlah Sekolah, Murid, Guru, dan Rasio Murid-Guru SMA Menurut Kabupaten/Kota* & Tabel *Satuan Pendidikan, Guru, dan Peserta Didik SMA 2025/2026* | 1. `https://jateng.bps.go.id/id/statistics-table/2/MzUxIzI=/jumlah-sekolah-murid-guru-dan-rasio-murid-guru-sekolah-menengah-atas-menurut-kabupaten-kota-di-provinsi-jawa-tengah.html`<br>2. `https://jateng.bps.go.id/id/statistics-table/3/YTFsRmNubEhOWE5ZTUZsdWVHOHhMMFpPWm5VMFp6MDkjMw==/jumlah-sekolah--guru--dan-murid-sekolah-menengah-atas--sma--di-bawah-kementerian-pendidikan--kebudayaan--riset--dan-teknologi-menurut-kabupaten-kota-di-provinsi-jawa-tengah--2022.html` |
-| **`X4_Data_PT`** | Jumlah Perguruan Tinggi, Dosen, dan Mahasiswa Menurut Kabupaten/Kota (s.d. 2025) | *Jumlah Perguruan Tinggi, Dosen, dan Mahasiswa (Negeri dan Swasta) Menurut Kabupaten/Kota di Provinsi Jawa Tengah, 2025* | `https://jateng.bps.go.id/id/statistics-table/3/Y21kVGRHNXZVMEl3S3pCRlIyMHJRbnB1WkVZemR6MDkjMw==/jumlah-perguruan-tinggi-sup-1--sup---dosen--dan-mahasiswa-negeri-dan-swasta--di-bawah-kementerian-riset--teknologi-dan-pendidikan-tinggi-kementerian-pendidikan-dan-kebudayaan-menurut-kabupaten-kota-di-provinsi-jawa-tengah--2024.html` |
-| **`X4_Data_MA`** | Jumlah Satuan Pendidikan, Guru, dan Murid Madrasah Aliyah (MA - Kemenag) Menurut Kabupaten/Kota (s.d. 2025/2026) | *Jumlah Satuan Pendidikan, Kepala Sekolah dan Guru, serta Peserta Didik Madrasah Aliyah (MA) di Bawah Kementerian Agama Menurut Kabupaten/Kota di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/3/VUUxWVltazBUblI1VG5veWNIbFliek5uYmtGSVp6MDkjMw==/number-of-schools--teachers--and-pupils-in-madrasah-aliyah--ma--under-the-ministry-of-religious-affairs-by-regency-municipality-in-jawa-tengah-province--2020.html?year=2023` |
+| Kelompok | Warna (*Okabe-Ito*) | Nama Profil (Bahasa Kanvas) | Jumlah | Medoid Nyata | `SI_Supply` | `SI_Demand` | Penganggur Terdidik (`Y1`) | Porsi SMK | Non-Tani | Upah/UMK |
+| :--- | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Klaster 1** | `#0072B2` | **Kota Jasa & Kampus** | 5 | **Kota Surakarta** | 80,85 | 75,04 | 4,98% | 53,48% | 96,44% | 118,83% |
+| **Klaster 2** | `#009E73` | **Sabuk Industri Seimbang** | 11 | **Kab. Semarang** | 46,51 | 41,94 | 5,15% | 58,31% | 75,70% | 101,82% |
+| **Klaster 3** | `#D97706` | **Basis Madrasah & Semi-Agraris** | 7 | **Kab. Jepara** | 36,58 | 40,35 | 5,55% | 43,96% | 74,76% | 100,90% |
+| **Klaster 4** | `#D55E00` | **Zona Rawan Kerja** | 12 | **Kab. Purbalingga** | 27,32 | 34,53 | **8,52%** | **61,93%** | 71,04% | 98,03% |
 
-### 3.3 Variabel Independen Dimensi Permintaan Pasar Kerja / *Labor Demand* ($X_5 \dots X_8$)
+Anggota **Klaster 4 (12 Kabupaten Prioritas)**: `Kab. Cilacap`, `Kab. Banyumas`, `Kab. Purbalingga` (Medoid), `Kab. Banjarnegara`, `Kab. Kebumen`, `Kab. Wonosobo`, `Kab. Blora`, `Kab. Kendal`, `Kab. Batang`, `Kab. Pemalang`, `Kab. Tegal`, `Kab. Brebes`.
 
-| Kode Variabel | Nama Variabel Operasional | Nama Tabel Resmi di `jateng.bps.go.id` | Tautan Resmi BPS Jawa Tengah (Terbaru) |
-| :--- | :--- | :--- | :--- |
-| **`X5_Pekerja_Sektor`** | Penduduk Bekerja (15+ Tahun) Menurut Kabupaten/Kota dan Lapangan Pekerjaan Utama | *Penduduk Berumur 15 Tahun ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Kabupaten/Kota dan Lapangan Pekerjaan Utama di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/2/MTg3OSMy/penduduk-berumur-15-tahun-ke-atas-yang-bekerja-selama-seminggu-yang-lalu-menurut-kabupaten-kota-dan-lapangan-pekerjaan-utama-di-provinsi-jawa-tengah.html` |
-| **`X6_TenagaKerja_Industri`** | Jumlah Unit Usaha Industri dan Tenaga Kerja Industri Besar-Sedang Menurut Kabupaten/Kota | *Jumlah Industri dan Tenaga Kerja Menurut Kabupaten/Kota* & *Jumlah Tenaga Kerja pada Industri Besar dan Sedang Menurut Kabupaten/Kota* | 1. `https://jateng.bps.go.id/id/statistics-table/2/MjY5NSMy/jumlah-industri-dan-tenaga-kerja-menurut-kabupaten--kota-di-provinsi-jawa-tengah.html`<br>2. `https://jateng.bps.go.id/id/statistics-table/2/MjE3MSMy/jumlah-tenaga-kerja-pada-industri-besar-dan-sedang-menurut-kabupaten-kota-di-provinsi-jawa-tengah.html` |
-| **`X7_Upah_Formal`** | Rata-rata Upah/Gaji Bersih Sebulan Pekerja Formal Menurut Kabupaten/Kota (Rupiah) | *Rata-rata Upah/Gaji Bersih Sebulan Pekerja Formal Menurut Kabupaten/Kota dan Lapangan Pekerjaan Utama di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/2/MjMxOSMy/rata-rata-upah-gaji-bersih-sebulan-pekerja-formal-menurut-kabupaten-kota-dan-lapangan-pekerjaan-utama-di-provinsi-jawa-tengah.html` |
-| **`X7_Upah_Buruh`** | Rata-rata Upah Buruh/Karyawan/Pegawai Menurut Kabupaten/Kota (Rupiah) | *Rata-Rata Upah Buruh/Karyawan/Pegawai Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/2/MTg3MCMy/rata-rata-upah-buruh-karyawan-pegawai-menurut-kabupaten--kota-dan-jenis-kelamin-di-provinsi-jawa-tengah.html` |
-| **`X7_UMK`** | Upah Minimum Kabupaten/Kota (UMK) di Provinsi Jawa Tengah (Rupiah) | *Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/2/NzA4IzI=/upah-minimum-kabupaten-kota-di-provinsi-jawa-tengah.html` |
-| **`X8_Usia_Produktif`** | Proporsi Penduduk Usia Produktif (15-64 Tahun) Menurut Kabupaten/Kota (%) | *Proporsi Penduduk Usia Produktif Menurut Kabupaten/Kota* | `https://jateng.bps.go.id/id/statistics-table/2/OTc0IzI=/proporsi-penduduk-usia-produktif-menurut-kabupaten-kota.html` |
-| **`X8_PDRB_PerKapita`** | PDRB per Kapita Atas Dasar Harga Berlaku Menurut Kabupaten/Kota (Ribu Rupiah) | *Produk Domestik Regional Bruto per Kapita Atas Dasar Harga Berlaku Menurut Kabupaten/Kota di Provinsi Jawa Tengah* | `https://jateng.bps.go.id/id/statistics-table/3/YWtoQlRVZzNiMU5qU1VOSlRFeFZiRTR4VDJOTVVUMDkjMyMzMzAw/produk-domestik-regional-bruto-per-kapita-atas-dasar-harga-berlaku-menurut-kabupaten-kota-di-provinsi-jawa-tengah--ribu-rupiah-.html` |
+#### B. Regresi Data Panel (`REM + Time Dummies`, *Entity-Clustered Robust SE*)
+- **Seleksi Model Ringkas & Sahih (2 Uji Baku)**: Uji Chow (`F = 6,77; p < 0,0001`) menolak Pooled OLS, dan Uji Hausman Klasik (`chi2 = 5,34; p = 0,6182`) gagal menolak Random Effects, mengunci **1 model utama pada kanvas dashboard**: **`REM_Time_Clustered_Utama`** (`R2 Overall = 48,7%`, `R2 Between = 49,9%`, `R2 Within = 46,2%`). Penambahan *Time Dummies* (2021-2024) menyembuhkan korelasi lintas wilayah (Pesaran CD TWFE = `-1,30; p = 0,194`). *Standard error* menggunakan **Entity-Clustered Robust SE (Arellano)** karena panel pendek ($T = 5, N = 35$).
+- **3 Penggerak Signifikan**:
+  1. **Lama Sekolah Penduduk (`RLS`)**: $\displaystyle \hat{\beta} = -1{,}7722$ ($\displaystyle p = 0{,}0012$, $\displaystyle \beta_{\text{std}} = -0{,}9093$). Penekan pengangguran terdidik terkuat antar daerah.
+  2. **Pekerja Non-Pertanian (`Share_Modern_Sector`)**: $\displaystyle \hat{\beta} = +0{,}0875$ ($\displaystyle p = 0{,}0071$, $\displaystyle \beta_{\text{std}} = +0{,}4567$). Kontrol struktural yang menunjukkan minimnya bantalan kerja informal tani di wilayah perkotaan/industri.
+  3. **Porsi Siswa SMK (`Rasio_Vokasi_SMK`)**: $\displaystyle \hat{\beta} = +0{,}0797$ ($\displaystyle p = 0{,}0359$, $\displaystyle \beta_{\text{std}} = +0{,}2572$). Menambah porsi siswa SMK tanpa kecocokan industri justru menaikkan pengangguran terdidik.
+- **Efek Moderasi (`Rasio_Vokasi_SMK x Share_Modern_Sector`, $\displaystyle p = 0{,}0338$)**: Dampak +1% porsi SMK naik dari `+0,014 pp` di daerah agraris (P10, 59,1% non-tani, belum nyata) menjadi **`+0,082 pp`** di daerah menengah (P50, 76,3% non-tani) hingga **`+0,165 pp`** di daerah perkotaan (P90, 97,3% non-tani).
+- **Ketahanan 6 Model di Excel (Konvensi Stata `xtreg, fe` + LSDV)**: Seluruh 6 spesifikasi (`REM_Time_Clustered_Utama`, `REM_Time_Interaksi_Moderasi`, `TWFE_Clustered`, `FEM1_Clustered`, `CEM_Time_Clustered`, `TWFE_TPT_Umum`) tersedia di sheet `Model_Coefficients` tanpa artefak $\displaystyle R^2$ negatif (`TWFE`: `R2_Overall = 21,8%`, `R2_Between = 31,3%`, `R2_LSDV_Inclusive = 82,3%`; `FEM1`: `R2_LSDV_Inclusive = 69,8%`).
 
-### 3.4 Bundel Publikasi Tahunan Terbaru (Seri Lengkap 2020-2026 untuk Cross-Check Panel 5 Tahun)
-Jika ada tahun pada tabel dinamis di atas yang perlu dilengkapi secara manual per kabupaten/kota, unduh langsung PDF/Excel dari seri publikasi tahunan terbaru berikut:
+---
 
-| Seri Publikasi Resmi BPS Jawa Tengah | Edisi & Tanggal Rilis Terbaru | Tautan Unduh Resmi (`jateng.bps.go.id`) |
+## 3. Arsitektur Data & Pembaruan Wajib di `Dashboard_DAC_Jateng.pbix`
+
+File [Dashboard_DAC_Jateng.pbix](Dashboard_DAC_Jateng.pbix) sudah memuat fondasi *backend* (12 tabel & 80 *measures* + tema Okabe-Ito). Sebelum menyusun visual di Power BI Desktop, **Jatni wajib melakukan 3 langkah sinkronisasi backend** agar `.pbix` membaca versi bersih terbaru dari [Master_Dataset_DAC_Jateng.xlsx](Master_Dataset_DAC_Jateng.xlsx):
+
+1. **Arahkan Ulang Path Excel & Refresh**:
+   - Buka **Transformasi data > Pengaturan sumber data > Ubah sumber**, arahkan ke `Master_Dataset_DAC_Jateng.xlsx` di folder repo lokal, lalu klik **Tutup & Terapkan** (*Close & Apply*).
+   - Periksa Power Query `Fact_Panel_Jateng` (70 kolom bersih, tanpa `TK_Industri`/`Unit_Industri`), `Dim_Klaster_KabKota` (41 kolom + kolom bantu PQ `Label_Klaster_Singkat`, `Lokasi_Peta`, `Klaster_Sort`, `Kuadran_Sort`), `Dim_Tahun` (3 kolom + kolom PQ `Periode_Tahun`), `Model_Coefficients` (61 baris x 17 kolom), `Model_Diagnostics` (22 baris), dan `Macro_2025_Snapshot` (56 kolom, TPT jenjang 2025 kosong `NaN`).
+2. **Kunci Model Utama & 3 Tuas Pendidikan di DAX**:
+   - Pada grafik koefisien Halaman 2, filter `Model_Coefficients[Model_ID] = "REM_Time_Clustered_Utama"` dan `Is_Predictor = TRUE` (tidak perlu menempatkan tombol pemilih 5 model di kanvas agar kanvas tidak penuh; 5 model lain cukup untuk pembuktian di Excel/Paper).
+   - Pada simulator Halaman 2, gunakan **3 slider kebijakan pendidikan saja**: `Slider_Delta_RLS`, `Slider_Delta_APS`, dan `Slider_Delta_Vokasi` (sembunyikan/nolkan `Slider_Delta_Modern` karena struktur ekonomi non-tani merupakan variabel kontrol dasar daerah, bukan tuas kebijakan Dinas Pendidikan).
+   - Gunakan matriks kovarians eksak `3x3` pada `[RLS, APS_16_18, Rasio_Vokasi_SMK]` untuk menghitung galat standar CI 95% simulasi (`[[0.28991827, -0.00252985, 0.00000460], [-0.00252985, 0.00088688, -0.00052100], [0.00000460, -0.00052100, 0.00141962]]`).
+3. **Pastikan Batas Kuadran Dinamis**:
+   - Nilai garis median bersih adalah `SI_Supply = 39,14` dan `SI_Demand = 40,16` (otomatis terhitung jika memakai `MEDIAN(Dim_Klaster_KabKota[SI_Supply])` dan `MEDIAN(Dim_Klaster_KabKota[SI_Demand])`).
+
+---
+
+## 4. Pedoman Bahasa Kanvas & Estetika Visual
+
+1. **Bahasa Mudah Dipahami (Anti-Jargon di Judul)**:
+   - Ganti istilah teknis berat pada judul/subjudul kanvas dengan bahasa lugas: gunakan *"Pengangguran Lulusan SMA/SMK & Kuliah"* alih-alih *"Y1 TPT Terdidik"*, *"Pekerja Non-Pertanian"* alih-alih *"Share Modern Sector"*, *"Lama Sekolah Penduduk (RLS)"*, *"Porsi Siswa SMK"*, *"Contoh Kelompok / Medoid"*, dan *"Kisaran Hasil yang Mungkin (95%)"*.
+2. **Palet Warna Ramah Buta Warna (Okabe-Ito)**:
+   - Tema JSON tersimpan di `artifacts/DAC_DataSlayer4_Jateng_OkabeIto.json`.
+   - `K1 = #0072B2` (Biru), `K2 = #009E73` (Hijau Kebiruan), `K3 = #D97706` (Kuning Amber), `K4 = #D55E00` (Merah Vermilion). Netral/belum nyata: `#94A3B8`.
+3. **Skala Koefisien Setara (`Beta_Standardized`)**:
+   - Panjang batang pada grafik faktor pemicu Halaman 2 memakai **`Beta_Standardized`** agar variabel tahun (`RLS`) dan persen (`SMK`, `Non-Tani`) sejajar secara visual, sedangkan label angka di ujung batang menampilkan **koefisien asli (`Beta_Koefisien`) + tanda signifikansi** (`***`, `**`, `ns`).
+
+---
+
+## 5. Blueprint Zona Aman Watermark (`1900 x 1100 px`) & Kamus Ikon Power BI
+
+### 5.1 Aturan Zona Aman terhadap Bingkai `Watermark_Presisi_1900x1100.png`
+Pemindaian piksel pada bingkai watermark panitia menunjukkan area terlarang:
+- **Garis Pink Atas**: `Y = 35` s.d. `74 px` (ornamen sudut kiri-atas di `X <= 318, Y <= 149`).
+- **Garis Pink Bawah**: `Y = 1020` s.d. `1058 px` (ornamen sudut kanan-bawah di `X >= 1580, Y >= 850`).
+- **Garis Pink Kiri**: `X = 10` s.d. `79 px`.
+- **Emblem Logo Data Slayer (Kanan Tengah)**: `X = 1700` s.d. `1862 px`, `Y = 352` s.d. `616 px`.
+
+> [!WARNING]
+> Atur seluruh ukuran dan posisi visual lewat **Format visual > Umum > Properti > Ukuran & Posisi**. Koordinat di Bagian 6 dirancang agar seluruh baris tengah berhenti di `X <= 1690` dan baris bawah berhenti di `X <= 1572` serta `Y <= 1008`, sehingga menghasilkan **0 piksel tumpang-tindih** dengan bingkai watermark maupun emblem Data Slayer.
+
+### 5.2 Kamus Posisi Ikon Panel `Visualisasi` (UI Power BI Bahasa Indonesia)
+
+| Nama Visual Native (UI Indonesia) | Posisi di Panel `Visualisasi` | Penggunaan pada Dashboard 2x3 |
 | :--- | :--- | :--- |
-| **Keadaan Angkatan Kerja Provinsi Jawa Tengah (Sakernas Agustus)** | - **Agustus 2025** *(Rilis 15 Apr 2026 / Rev 4 Jun 2026)*<br>- **Agustus 2024** *(Rilis 16 Mei 2025)*<br>- **Agustus 2023** *(Rilis 17 Mei 2024)*<br>- **Agustus 2022** *(Rilis 17 Mei 2023)*<br>- **Agustus 2021** *(Rilis 18 Mei 2022)*<br>- **Agustus 2020** *(Rilis 18 Mei 2021)* | - 2025: `https://jateng.bps.go.id/id/publication/2026/04/15/846da24bda153c43f5cb0330/keadaan-angkatan-kerja-provinsi-jawa-tengah-agustus-2025.html`<br>- 2024: `https://jateng.bps.go.id/id/publication/2025/05/16/fd0bd3edf755e7d2de58531a/keadaan-angkatan-kerja-provinsi-jawa-tengah-agustus-2024.html`<br>- 2023: `https://jateng.bps.go.id/id/publication/2024/05/17/a14a36b467305a9ad8a9b22b/keadaan-angkatan-kerja-di-provinsi-jawa-tengah-agustus-2023.html`<br>- 2022: `https://jateng.bps.go.id/id/publication/2023/05/17/0b952a9526db0416e510b8f2/keadaan-angkatan-kerja-provinsi-jawa-tengah-agustus-2022.html`<br>- 2021: `https://jateng.bps.go.id/id/publication/2022/05/18/4e782ba6d798164717350798/keadaan-angkatan-kerja-provinsi-jawa-tengah-agustus-2021.html`<br>- 2020: `https://jateng.bps.go.id/id/publication/2021/05/18/058762cf57654c59266f6f31/keadaan-angkatan-kerja-provinsi-jawa-tengah-agustus-2020.html` |
-| **Statistik Pendidikan Provinsi Jawa Tengah** | - **Edisi 2025** *(Rilis 7 Jul 2026 / Rev 8 Jul 2026)*<br>- **Edisi 2024** *(Rilis 7 Jul 2025)* | - 2025: `https://jateng.bps.go.id/id/publication/2026/07/07/8b6492df3a25c5302635ae41/statistik-pendidikan-provinsi-jawa-tengah-2025.html`<br>- 2024: `https://jateng.bps.go.id/id/publication/2025/07/07/813a857e2ca40d48e7b7aef3/statistik-pendidikan-provinsi-jawa-tengah-2024.html` |
-| **Provinsi Jawa Tengah Dalam Angka** | - **Edisi 2026** *(Rilis 27 Feb 2026)*<br>- **Edisi 2025** *(Rilis 28 Feb 2025)* | - 2026: `https://jateng.bps.go.id/id/publication/2026/02/27/c15d76de2a762acd2303c346/provinsi-jawa-tengah-dalam-angka-2026.html`<br>- 2025: `https://jateng.bps.go.id/id/publication/2025/02/28/6f9ad30e8755ed2b706cb979/provinsi-jawa-tengah-dalam-angka-2025.html` |
-| **Tinjauan PDRB Kabupaten/Kota se-Jawa Tengah** | - **Lapangan Usaha 2025** *(Rilis 3 Agu 2026)*<br>- **Pengeluaran 2025** *(Rilis 3 Agu 2026)* | - Lapangan Usaha: `https://jateng.bps.go.id/id/publication/2026/08/03/03cf3eea8fb1ef6d0cfffd9f/tinjauan-pdrb-kabupaten-kota-se-jawa-tengah-menurut-lapangan-usaha-2025.html`<br>- Pengeluaran: `https://jateng.bps.go.id/id/publication/2026/08/03/648f6e8bfc160b35825a6d67/tinjauan-pdrb-kabupaten-kota-se-jawa-tengah-menurut-pengeluaran-2025.html` |
-| **Berita Resmi Statistik (BRS) Ketenagakerjaan Terbaru (Konteks Makro 2026)** | - **BRS TPT Mei 2026** *(Rilis 5 Agu 2026)*<br>- **BRS TPT Februari 2026** *(Rilis 5 Mei 2026)* | - Mei 2026: `https://jateng.bps.go.id/id/pressrelease/2026/08/05/1684/tingkat-pengangguran-terbuka--tpt--mei-2026-sebesar-4-30-persen.html`<br>- Feb 2026: `https://jateng.bps.go.id/id/pressrelease/2026/05/05/1664/tingkat-pengangguran-terbuka--tpt--pada-februari-2026-sebesar-4-24-persen.html` |
----
-
-## 4. Rekayasa Fitur (Feature Engineering) dan Indeks Turunan
-
-Untuk memperkuat bobot penilaian Analisis Data (40%) dan Kesesuaian Tema & Informasi (30%), data mentah dari tabel di atas diolah menjadi 5 indikator analitis turunan pada level Kabupaten/Kota ($i = 1, \dots, 35$) dan Tahun ($t = 1, \dots, 5$). Seluruh indikator rasio dan proporsi diseragamkan ke dalam skala persentase ($\displaystyle 0 - 100$) agar terhindar dari *unit scaling bug* pada regresi dan DAX. Rincian penurunan matematis tersedia di file `artifacts/catatan_metodologi_subtema4.md`.
-
-1. **Tingkat Pengangguran Terbuka Terdidik (`TPT_Terdidik`, `TPT_Menengah`, `TPT_Tinggi`)**:
-   Berdasarkan verifikasi empiris pada tabel BPS Jawa Tengah `MTg2NiMy` dan `MTg2NCMy`, BPS Jawa Tengah menyajikan **TPT Spesifik Jenjang Pendidikan** (persentase penganggur pada jenjang pendidikan Dasar ke Bawah, Menengah, dan Tinggi terhadap angkatan kerja pada masing-masing jenjang pendidikan di kabupaten/kota $i$ tahun $t$). Indikator `TPT_Terdidik` mengukur tingkat pengangguran terbuka kelompok berpendidikan menengah atas dan tinggi, disandingkan dengan `TPT_Umum` kabupaten/kota.
-2. **Rasio Orientasi Vokasi Daerah Terkoreksi (`Rasio_Vokasi_SMK`)**:
-   Mengukur persentase murid SMK terhadap total seluruh murid pendidikan menengah atas yang mencakup **SMA + SMK + Madrasah Aliyah (MA)** di kabupaten/kota $i$ pada tahun $t$. Penyertaan murid MA mencegah distorsi rasio vokasi semu di kabupaten dengan basis pesantren/madrasah yang besar (seperti Jepara, Kudus, Demak, Rembang, dan Brebes).
-3. **Rasio Beban Pengajar Vokasi (`STR_SMK`)**:
-   Rasio murid terhadap guru (*Student-Teacher Ratio*) pada jenjang SMK di kabupaten/kota $i$ pada tahun $t$ sebagai proksi kepadatan kelas dan kualitas pendampingan praktik kejuruan.
-4. **Persentase Upah Formal terhadap UMK (`Wage_to_UMK_Pct`)**:
-   Perbandingan antara rata-rata upah bersih pekerja formal terhadap Upah Minimum Kabupaten/Kota (UMK) yang berlaku pada tahun $t$, dinyatakan dalam skala persen ($\displaystyle 100\%$ berarti rata-rata upah formal tepat setara UMK). Nilai $\displaystyle < 100\%$ menandakan rata-rata pekerja formal di daerah tersebut masih menerima upah di bawah patokan UMK.
-5. **Sub-Indeks Supply Pendidikan (`SI_Supply`) dan Sub-Indeks Serapan Kerja (`SI_Demand`) - Normalisasi Pooled Bersih**:
-   Dihitung menggunakan transformasi *Min-Max* pada seluruh observasi panel (*pooled* 175 baris) agar skor konsisten lintas tahun. `SI_Supply` mengukur capaian pendidikan vertikal dari 3 komponen (`RLS`, `HLS`, `APS_16_18`; `Rasio_Vokasi_SMK` dipisah agar bebas sirkularitas dan `APS_19_23` baru tersedia di rilis 2025). `SI_Demand` dihitung dari **2 komponen bersih** (`Share_Modern_Sector` dan `Wage_to_UMK_Pct`) setelah **eksklusi Tabel BPS 2695 (`TK_Industri` & `Unit_Industri`)** akibat anomali lonjakan 5,75x dan ketidakkonsistenan cakupan antar tahun. Kolom pekerja industri pada Tabel Sakernas 1879 dilabeli sesuai definisi BPS sebagai `Pekerja_Sektor_Sekunder` (`Share_Secondary_Sector`). Bobot target `Y1_TPT_Terdidik` memakai proksi partisipasi sekolah (`APS_16_18` & `APS_19_23` 2025) karena BPS Jateng tidak merilis tabulasi silang angkatan kerja per jenjang pendidikan tingkat kab/kota.
----
-
-## 5. Alur Metodologi Statistik (R / Python ke Power BI)
-
-Semua pemodelan statistik dijalankan menggunakan script R atau Python yang dapat direproduksi (*reproducible script*), kemudian hasilnya diekspor ke dalam tabel terstruktur untuk divisualisasikan secara pribumi (*native visuals*) di Power BI.
-
-```mermaid
-flowchart LR
-    A[Ekstraksi 12 Tabel BPS Jateng\n35 Kab/Kota x 5 Tahun] --> B[Data Cleaning & Feature Engineering\n175 Observasi Panel Seimbang]
-    B --> C[Uji Outlier Mahalanobis\nData Cross-Section Tahun Terbaru]
-    B --> D[Estimasi Regresi Data Panel\nCEM vs FEM vs REM]
-    C --> E[Clustering 35 Kab/Kota\nK-Means vs K-Medoids PAM]
-    D --> F[Uji Chow, Hausman, LM\n& Koefisien Robust SE]
-    E --> G[Workbook Master_Dataset_DAC_Jateng.xlsx\n6 Sheet Terstruktur]
-    F --> G
-    G --> H[Power BI Dashboard\n1900 x 1100 px - 2 Halaman]
-```
-
-### 5.1 Tahap 1: Diagnostik Pencilan dan Clustering 35 Kabupaten/Kota pada Data Panel (K-Means vs K-Medoids)
-1. **Perlakuan Dimensi Time-Series & Pencegahan *Curse of Dimensionality* ($\displaystyle d = 4, N = 35$)**:
-   - Algoritma klasterisasi tidak dijalankan pada 175 baris *long format*, dan juga tidak menggunakan 16 fitur mentah (yang membuat matriks kovarians $\displaystyle 16 \times 16$ hampir singular pada $\displaystyle N = 35$) maupun *slope* 5 titik dari variabel survei yang rentan terhadap *sampling noise*.
-   - Sebagai solusinya, setiap kabupaten/kota ($\displaystyle N = 35$) direpresentasikan oleh **4 Fitur Komposit Level Rata-rata 5 Tahun** ($\displaystyle d = 4$): (1) $\displaystyle Z_1$: Rata-rata Sub-Indeks Supply Pendidikan, (2) $\displaystyle Z_2$: Rata-rata Sub-Indeks Serapan Kerja Formal, (3) $\displaystyle Z_3$: Rata-rata Tingkat Pengangguran Terdidik, dan (4) $\displaystyle Z_4$: Rata-rata Rasio Orientasi Vokasi SMK. Rata-rata 5 tahun meredam *noise* tahunan Sakernas, menghasilkan matriks kovarians $\displaystyle 4 \times 4$ yang stabil dan *invertible*.
-2. **Deteksi Pencilan Multivariat (*Robust MCD* & Ambang Beta Sampel Kecil)**:
-   - Untuk mencegah *masking effect* (di mana 6 kota otonom di Jawa Tengah menarik rata-rata dan menggelembungkan kovarians klasik), pengujian jarak Mahalanobis dilakukan menggunakan estimator klasik sekaligus **Minimum Covariance Determinant (MCD - `MinCovDet`)**.
-   - Mengingat $\displaystyle N = 35$ adalah sampel kecil, ambang batas dievaluasi menggunakan distribusi eksak **Beta** $\displaystyle \frac{N}{(N-1)^2} D_M^2 \sim \text{Beta}\left(\frac{p}{2}, \frac{N-p-1}{2}\right)$ di samping aproksimasi $\displaystyle \chi^2_{4, 0.975}$. Hasil deteksi pencilan ini menjadi justifikasi statistik pemilihan K-Medoids (bukan untuk membuang 6 kota otonom dari analisis).
-3. **Pemilihan Algoritma & Penamaan Klaster Empiris**:
-   - Membandingkan **K-Means** vs **K-Medoids (PAM)** untuk $\displaystyle k \in \{3, 4, 5\}$ menggunakan *Silhouette Coefficient* dan *Davies-Bouldin Index (DBI)*.
-   - Nama profil klaster pada `Dim_Klaster_KabKota` ditetapkan secara **empiris setelah melihat karakteristik medoid/centroid hasil olahan data riil** (menghindari bias konfirmasi), dan disandingkan dengan **Kuadran Supply-Demand Modal Manusia** (diadaptasi dari pendekatan tipologi kuadran).
-
-### 5.2 Tahap 2: Regresi Data Panel ($\displaystyle N = 35$ Kab/Kota, $\displaystyle T = 5$ Tahun)
-1. **Spesifikasi Model Lengkap (Mengontrol Efek Individu, Efek Waktu, & Moderasi)**:
-   - Mengestimasi **Common Effect Model (CEM)**, **One-Way Fixed Effect Model (FEM Individu $\displaystyle \alpha_i$)**, **Two-Way Fixed Effect Model (TWFE: Individu $\displaystyle \alpha_i + \text{Waktu } \lambda_t$)** untuk mengontrol guncangan makro serentak (seperti dinamika pasca-COVID), serta **Random Effect Model (REM)**.
-   - Mengingat variabel capaian pendidikan (`RLS`, `HLS`) bergerak lambat secara tahunan (*low within-variation*), diestimasi pula spesifikasi **Correlated Random Effects (Pendekatan Mundlak)** yang memisahkan efek *within-district* dan *between-district*, serta **Model Interaksi Moderasi ($\displaystyle \text{Rasio\_Vokasi} \times \text{Share\_Modern}$)** beserta perhitungan efek marjinal pada persentil ke-25, ke-50, dan ke-75 dari pangsa sektor modern untuk menguji Hipotesis 1 secara presisi.
-2. **Prosedur Uji Pemilihan Model & Diagnostik Asumsi**:
-   - Uji Chow (CEM vs FEM), Uji Efek Waktu/Honda, Uji Hausman (FEM vs REM), dan Uji Lagrange Multiplier Breusch-Pagan (CEM vs REM).
-   - Uji Multikolinearitas ($\displaystyle \text{VIF} < 10$), Uji Heteroskedastisitas (Breusch-Pagan / Modified Wald), dan Uji Autokorelasi Serial (Wooldridge / Durbin-Watson). Seluruh inferensi signifikansi dilengkapi dengan **Clustered Robust Standard Errors (Arellano)** pada level Kabupaten/Kota.
----
-
-## 6. Skema Integrasi Data ke Power BI (`Master_Dataset_DAC_Jateng.xlsx`)
-
-Untuk menjamin dashboard berjalan cepat, responsif, dan bebas dari kegagalan *runtime* R/Python visual di komputer dewan juri, seluruh output model disimpan ke dalam satu file Excel bersih `Master_Dataset_DAC_Jateng.xlsx` dengan **6 *sheet*** yang dihubungkan pada *Model View* Power BI:
-
-### Sheet 1: `Fact_Panel_Jateng` (175 Baris: 35 Kab/Kota $\times$ 5 Tahun, 76 Kolom)
-Berisi data historis lengkap (2020-2024) dan nilai prediksi model:
-- `Kode_BPS` (Kode standar wilayah BPS Jawa Tengah: `3301` s.d. `3376`, kunci relasi ke dimensi dan peta).
-- `Nama_KabKota`, `Tipe_Wilayah` (`Kabupaten` / `Kota`), `Eks_Karesidenan` (`Banyumas`, `Kedu`, `Pekalongan`, `Semarang`, `Pati`, `Surakarta`), dan `Tahun` (`2020` s.d. `2024`).
-- Seluruh variabel asli ($Y_1, Y_2, X_1 \dots X_8$), variabel turunan (`Y1_TPT_Terdidik`, `Rasio_Vokasi_SMK`, `Rasio_Vokasi_Tanpa_MA`, `Pangsa_Murid_MA`, `STR_SMK`, `Wage_to_UMK_Pct`, `Share_Modern_Sector`, `SI_Supply`, `SI_Demand`, `Human_Capital_Match_Index`), serta kolom nilai suai dan residual model (`Fitted_REM`, `Resid_REM`, `Fitted_FEM1`, `Resid_FEM1`, `Fitted_TWFE`, `Resid_TWFE`).
-
-### Sheet 2: `Dim_Klaster_KabKota` (35 Baris: 1 Baris per Kabupaten/Kota)
-Berisi hasil *Clustering*, diagnostik MCD, dan tipologi kuadran:
-- `Kode_BPS` (Primary Key, relasi 1-ke-banyak menuju `Fact_Panel_Jateng`).
-- `Nama_KabKota`, `Tipe_Wilayah`, `Eks_Karesidenan`, serta ringkasan rata-rata 5 tahun dan tren *slope*.
-- `Mahalanobis_Classic_D2`, `Mahalanobis_MCD_D2`, `Outlier_Robust_MCD`.
-- `Klaster_ID` (`Klaster 1` s.d. `Klaster 4`), `Nama_Profil_Klaster`, `Is_Medoid` (`Ya` / `Tidak`), dan `Nama_Medoid_Rujukan`.
-- `Kuadran_Supply_Demand` (`Kuadran I: Supply Tinggi - Serapan Tinggi`, `Kuadran II: Supply Tinggi - Serapan Rendah`, `Kuadran III: Supply Rendah - Serapan Tinggi`, `Kuadran IV: Supply Rendah - Serapan Rendah`).
-- `Rekomendasi_Disdik`, `Rekomendasi_Disnaker`, dan `Alpha_Fixed_Effect_1Way`.
-
-### Sheet 3: `Dim_Tahun` (5 Baris: 2020-2024)
-Tabel dimensi waktu mandiri (`Tahun`, `Tahun_Teks`, `Fase_Ekonomi`).
-
-### Sheet 4: `Model_Coefficients` (55 Baris Parameter Regresi Data Panel)
-Berisi koefisien hasil estimasi R/Python untuk grafik efek ekonometrika dan rumus DAX simulator:
-- `Model_ID`, `Variabel_Dependen`, `Nama_Variabel`, `Label_Tampilan`, `Dimensi`.
-- `Beta_Koefisien` ($\displaystyle \hat{\beta}_k$), `Std_Error_Robust`, `T_Stat_Robust`, `P_Value_Robust`, `Kategori_Signifikansi`, `CI95_Lower`, `CI95_Upper`, `Std_Error_Clustered_Entity`, `P_Value_Clustered_Entity`.
-- `Beta_Standardized` (digunakan sebagai panjang batang pada grafik determinan Halaman 2 agar skala antar variabel setara), serta `R2_Overall`, `R2_Within`, dan `R2_Between`.
-
-### Sheet 5: `Model_Diagnostics` (22 Baris Uji Pemilihan Model & Asumsi Klasik)
-Merangkum Uji Chow, Uji Efek Waktu, Uji LM Breusch-Pagan, Uji Hausman Klasik & Robust Mundlak, VIF, Heteroskedastisitas, Autokorelasi, dan Pesaran CD.
-
-### Sheet 6: `Macro_2025_Snapshot` (35 Baris Rilis Makro Terbaru 2025)
-Menyimpan indikator tahun 2025 yang sudah rilis (`TPT_Umum`, `TPAK`, `RLS`, `HLS`, `APS_16_18`, `APS_19_23_2025`, `Rasio_Vokasi_SMK`, `Share_Modern_Sector`, `Wage_to_UMK_Pct`) untuk konteks pembaruan tren terkini (kolom TPT per jenjang pendidikan dikosongkan karena belum rilis).
+| **Bagan batang bertumpuk 100%** (*100% stacked bar*) | **Baris 1, Kolom 5** | Komposisi Siswa SMK, SMA, & Madrasah Aliyah (Halaman 1 Kanan Atas) |
+| **Bagan batang gugus** (*Clustered bar chart*) | **Baris 1, Kolom 3** | Faktor Paling Berpengaruh (`Beta_Standardized`) + Bilah Kesalahan CI 95% (Halaman 2) |
+| **Bagan garis dan kolom gugus** (*Line & clustered column*) | **Baris 2, Kolom 6** | Pengangguran per Wilayah Eks-Karesidenan (Halaman 1 Kiri Atas) |
+| **Bagan garis** (*Line chart*) | **Baris 2, Kolom 1** | Tren Pengangguran Menurut Pendidikan 2020-2024 + Rilis Umum 2025 (Halaman 1 Bawah Tengah) |
+| **Bagan sebar** (*Scatter chart*) | **Baris 3, Kolom 4** | Kuadran Kesiapan Pendidikan vs Serapan Kerja (Halaman 1 Bawah Kiri) |
+| **Peta isian** / **Peta bentuk** | **Baris 4 Kol 2** / **Baris 8 Kol 2** | Peta 4 Kelompok K-Medoids (PAM) Jawa Tengah - *Spotlight* (Halaman 1 Tengah Atas) |
+| **Kartu (baru)** (`123` berikon petir) | **Baris 4, Kolom 5** | 4 KPI Halaman 1, Proyeksi Simulator Halaman 2, & Kartu Aksi Disdik/Disnaker |
+| **Pemotong** (*Slicer* klasik) | **Baris 5, Kolom 1** | Filter Drop-down & 3 Slider Kebijakan Pendidikan (Gaya: `Nilai tunggal`) |
+| **Tabel** (*Table*) | **Baris 5, Kolom 2** | Top 5 Daerah Paling Rawan (Halaman 1 Bawah Kanan) |
 
 ---
 
-## 7. Spesifikasi Tata Letak Power BI (1900 x 1100 Piksel, 2 Halaman, Grid 2 x 3)
+## 6. Panduan Eksekusi Drag-and-Drop Per Visual (Layout 2x3 Spotlight, 100% Native)
 
-Sesuai ketentuan Guidebook, ukuran kanvas wajib dikunci pada **Width: 1900 px** dan **Height: 1100 px**, terdiri dari **2 Halaman** yang terhubung tombol navigasi interaktif, serta memiliki watermark resmi Data Slayer. Kedua halaman menggunakan tata letak **Grid 2 x 3** pada area konten utama agar proporsi setiap visual rapat dan bebas ruang kosong berlebih.
+Referensi visual utuh 1:1 tersedia pada [Prototype_Dashboard_DAC_Jateng.html](Prototype_Dashboard_DAC_Jateng.html).
 
-```
-HALAMAN 1 (4 KPI + Grid 2 x 3 dengan Peta Spotlight Tengah Lebar):
-+--------------------------------------------------------------------------------------------------+
-| HEADER + NAVIGASI + FILTER (Periode, Eks-Karesidenan, Tipe Wilayah) + [Watermark]                |
-+--------------------------------------------------------------------------------------------------+
-| BARIS KPI: [KPI 1: Pengangguran Terdidik] [KPI 2: Porsi SMK] [KPI 3: Upah vs UMK] [KPI 4: RLS]   |
-+-------------------------+----------------------------------------------+-------------------------+
-| (1,1) Pengangguran per  | (1,2) Peta 4 Kelompok Karakteristik Kerja    | (1,3) Porsi Siswa SMK,  |
-| Wilayah Eks-Karesidenan | Jawa Tengah (Grafik Utama / Spotlight Lebar) | SMA, & Madrasah (MA)    |
-+-------------------------+------+-------------------------------+-------+-------------------------+
-| (2,1) Kesiapan Pendidikan vs   | (2,2) Tren Pengangguran       | (2,3) Ringkasan Utama &         |
-| Serapan Pasar Kerja (Kuadran)  | Menurut Pendidikan (2020-25)  | 5 Daerah Paling Rawan           |
-+--------------------------------+-------------------------------+---------------------------------+
+### 6.1 Halaman 1: `Peta Daerah & Kondisi Kerja` (Grid 2x3 dengan Peta Spotlight Lebar di Tengah Atas)
 
-HALAMAN 2 (Grid 2 x 3 Sejajar - 1 Model Utama REM + Time Dummies):
-+--------------------------------+-------------------------------+---------------------------------+
-| (1,1) Faktor Paling Berpengaruh| (1,2) Dampak Tambah Siswa SMK | (1,3) Perbandingan Daerah vs    |
-| (Beta Terstandardisasi · REM)  | di Daerah Non-Pertanian       | Contoh Kelompok & Jateng        |
-+--------------------------------+-------------------------------+---------------------------------+
-| (2,1) Uji Coba Skenario        | (2,2) Perkiraan Pengangguran  | (2,3) Langkah Aksi Pemprov &    |
-| Kebijakan Pendidikan (3 Tuas)  | Setelah Kebijakan (+ CI 95%)  | Pemkab/Pemkot                   |
-+--------------------------------+-------------------------------+---------------------------------+
-```
+#### Tabel Koordinat Zona Aman Halaman 1 (`1900 x 1100 px`)
 
-### 7.1 Halaman 1: *Spatial Disparity & Supply-Demand Typology* (Fokus RQ1 & Konteks Makro)
-1. **Header Bar (1900 x 90 px)**:
-   - Judul utama dan subjudul lokus Provinsi Jawa Tengah.
-   - *Page Navigator Button*: Tombol aktif **Halaman 1: Pemetaan Spasial & Tipologi Klaster** dan tombol pindah ke **Halaman 2: Determinan Panel & Simulator Kebijakan**.
-   - *Slicer* ringkas (gaya *Dropdown* / *Tile*): `Tahun`, `Eks_Karesidenan` (6 wilayah), dan `Tipe_Wilayah` (Kabupaten/Kota).
-   - Logo resmi Data Slayer 4.0 sebagai watermark dengan kontras yang proporsional.
-2. **Baris 4 Kartu KPI Utama (1900 x 135 px)**:
-   - **KPI 1**: Rata-rata Pengangguran Terdidik (`Y1_TPT_Terdidik`) Jawa Tengah (%) + *Sparkline* tren 5 tahun + selisih *YoY* (indikator warna semantik: merah jika naik, hijau/biru jika turun).
-   - **KPI 2**: Rasio Orientasi Vokasi (`Rasio_Vokasi_SMK`) (%) + perbandingan TPT SMK terhadap TPT SMA tingkat provinsi.
-   - **KPI 3**: Rata-rata Rasio Upah Formal terhadap UMK (`Wage_to_UMK_Ratio`) + jumlah kabupaten/kota yang rata-rata upah formalnya di bawah UMK.
-   - **KPI 4**: Capaian Rata-rata Lama Sekolah (`X1_RLS`) dan Harapan Lama Sekolah (`X2_HLS`) Jawa Tengah terhadap target RPJMD Provinsi Jawa Tengah.
-3. **Panel Kiri Tengah - Peta Klaster 35 Kabupaten/Kota Jawa Tengah (900 x 520 px)**:
-   - Menggunakan visual peta yang langsung berjalan tanpa kendala *Preview switch* di laptop juri (**Azure Maps dengan GeoJSON Reference Layer** atau **Deneb tersertifikasi dengan TopoJSON embedded**, dilengkapi cadangan *Shape Map*).
-   - Warna wilayah merepresentasikan hasil klaster **K-Medoids / K-Means** dengan palet ramah buta warna (*Okabe-Ito*) dan penanda khusus untuk kabupaten/kota **Medoid**.
-4. **Panel Kanan Tengah - Kuadran Supply-Demand Modal Manusia (950 x 520 px)**:
-   - Sumbu X: Sub-Indeks Kesiapan Pendidikan (`SI_Supply`, tanpa `Rasio_Vokasi` agar bebas sirkularitas).
-   - Sumbu Y: Sub-Indeks Daya Serap Sektor Formal (`SI_Demand`).
-   - Ukuran/Warna Gelembung: `Rasio_Vokasi_SMK` dan tingkat pengangguran terdidik, dengan garis pembagi median/rata-rata Provinsi Jawa Tengah.
-5. **Panel Bawah - Kesenjangan Pendidikan & Ringkasan Otomatis (1900 x 315 px)**:
-   - Sisi Kiri (1150 px): Grafik perbandingan (*Line and Clustered Column dengan Error Bars* / *Deneb Dumbbell Chart*) antara TPT Pendidikan Menengah & Tinggi vs TPT Pendidikan Dasar di 6 Eks-Karesidenan Jawa Tengah.
-   - Sisi Kanan (720 px): Kotak *Dynamic Smart Narrative* & anotasi metodologi singkat agar juri penyisihan langsung memahami temuan kunci dari kanvas.
+| ID | Komponen Visual Halaman 1 | Jenis Visual Native | `X` | `Y` | `Lebar` | `Tinggi` |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **H1-01** | Judul & Subjudul Utama | `Sisip > Kotak teks` | `330` | `82` | `590` | `66` |
+| **H1-02** | Tombol Navigasi Halaman | `Navigator halaman` | `930` | `88` | `260` | `54` |
+| **H1-03** | Filter Tahun | `Pemotong` (*Drop-down*) | `1200` | `88` | `175` | `54` |
+| **H1-04** | Filter Wilayah (Eks-Karesidenan) | `Pemotong` (*Drop-down*) | `1385` | `88` | `175` | `54` |
+| **H1-05** | Filter Tipe Wilayah (Kab/Kota) | `Pemotong` (*Drop-down*) | `1570` | `88` | `165` | `54` |
+| **H1-06** | KPI 1: Pengangguran Lulusan SMA/SMK & Kuliah | `Kartu (baru)` | `90` | `158` | `400` | `100` |
+| **H1-07** | KPI 2: Porsi Siswa SMK (Sudah Hitung MA) | `Kartu (baru)` | `505` | `158` | `400` | `100` |
+| **H1-08** | KPI 3: Rata-rata Upah Formal vs UMK | `Kartu (baru)` | `920` | `158` | `400` | `100` |
+| **H1-09** | KPI 4: Lama Sekolah Penduduk (RLS) | `Kartu (baru)` | `1335` | `158` | `400` | `100` |
+| **H1-10** | **(1,1) Kiri**: Pengangguran per Eks-Karesidenan | `Bagan garis & kolom gugus` | `90` | `270` | `430` | `370` |
+| **H1-11** | **(1,2) Tengah SPOTLIGHT**: Peta 4 Kelompok PAM (35 Kab/Kota) | `Peta isian` / `Peta bentuk` | `534` | `270` | `712` | `370` |
+| **H1-12** | **(1,3) Kanan**: Porsi Siswa SMK, SMA, & Madrasah (MA) | `Bagan batang bertumpuk 100%` | `1260` | `270` | `430` | `370` |
+| **H1-13** | **(2,1) Bawah Kiri**: Kesiapan Pendidikan vs Serapan Kerja | `Bagan sebar` (*Scatter*) | `90` | `654` | `484` | `354` |
+| **H1-14** | **(2,2) Bawah Tengah**: Tren Pengangguran 2020-2025 | `Bagan garis` (*Line chart*) | `589` | `654` | `484` | `354` |
+| **H1-15** | **(2,3) Bawah Kanan**: Ringkasan Utama & 5 Daerah Paling Rawan | `Kartu (baru)` + `Tabel` Top 5 | `1088` | `654` | `484` | `354` |
 
-### 7.2 Halaman 2: *Econometric Drivers & Associative Scenario Simulator* (Fokus RQ2 & RQ3)
-1. **Header Bar (1900 x 90 px)**:
-   - Tombol kembali ke Halaman 1, *Slicer* pilih `Nama_KabKota` (atau `Klaster_ID`), serta lencana informasi klaster dan *Medoid* rujukan dari daerah yang dipilih.
-2. **Panel Kiri Atas - *Econometric Effect Size, Marginal Effects & Model Diagnostics* (910 x 450 px)**:
-   - Grafik batang horizontal (*Diverging Bar Chart*) nilai koefisien ($\displaystyle \hat{\beta}_k$) beserta rentang *Clustered Robust Confidence Interval* dan kurva **Efek Marjinal Vokasi terhadap Pangsa Sektor Modern** (Persentil 25, 50, 75).
-   - *Callout Box* ringkas berisi hasil Uji Chow, Uji Hausman, $\displaystyle R^2$, dan alasan pemilihan estimator sehingga terverifikasi langsung di kanvas penyisihan.
-3. **Panel Kanan Atas - *Benchmarking Kabupaten/Kota terhadap Medoid Klaster* (940 x 450 px)**:
-   - Grafik profil perbandingan indikator utama antara **Kabupaten/Kota Terpilih** vs **Kabupaten/Kota Medoid (Percontohan Klaster)** vs **Rata-rata Jawa Tengah**.
-4. **Panel Bawah - *Simulasi Skenario Berbasis Asosiasi Panel (DAX) & Matriks Aksi* (1900 x 520 px)**:
-   - **Parameter Slider Interaktif (*What-If Parameters* dalam satuan Poin Persentase / `pp`)**:
-     Hanya mengaktifkan variabel yang terbukti relevan/signifikan secara statistik dengan satuan **poin persentase (`pp`)** yang bebas ambiguitas skala (misal $\Delta \text{Pangsa Sektor Modern}$ dalam $\text{pp}$, $\Delta \text{Rasio Upah terhadap UMK}$ dalam $\text{pp}$, dan $\Delta \text{Rasio Vokasi SMK}$ dalam $\text{pp}$).
-   - **Kartu Hasil Simulasi Skenario + Rentang Interval Kepercayaan 95%**: Menampilkan **TPT Terdidik Aktual** vs **Estimasi Skenario TPT Terdidik** lengkap dengan batas bawah dan batas atas ($\displaystyle \pm 1{,}96 \times \text{SE}_{\text{robust}}$) serta memperhitungkan **suku interaksi moderasi ($\displaystyle \hat{\gamma}$)** sehingga sensitivitas simulasi di kabupaten industri berbeda secara dinamis dari kabupaten agraris.
-   - **Tabel Matriks Rekomendasi Kebijakan Operasional**: Rekomendasi spesifik bagi **Dinas Pendidikan & Kebudayaan Provinsi Jawa Tengah** (wewenang SMA/SMK) dan **Disnakertrans / Bappeda Kabupaten/Kota**.
+#### Resep Field Drag-and-Drop Halaman 1:
+1. **Header (`H1-01` s.d. `H1-05`)**: Judul **"Mengapa Lulusan SMA/SMK dan Kuliah di Jawa Tengah Sulit Terserap Kerja?"** (`14 pt Bold`) + subjudul *"Pengangguran lulusan menengah-tinggi mencapai 2,16 kali lipat lulusan SD/SMP (6,36% dibanding 2,94%) di 35 daerah."* Filter: `Dim_Tahun[Periode_Tahun]`, `Dim_Klaster_KabKota[Eks_Karesidenan]`, `Dim_Klaster_KabKota[Tipe_Wilayah]`.
+2. **4 Kartu KPI (`H1-06` s.d. `H1-09`)**: Gunakan `Kartu (baru)` dengan *Data* = `KPI1_TPT_Terdidik_Avg` (`6,36%`), `KPI2_Rasio_Vokasi_SMK_Avg` (`56,0%`), `KPI3_Wage_to_UMK_Avg` (`102,8%`), `KPI4_RLS_Avg` (`8,12 thn`) + masing-masing `[KPI*_Subtitle_Dynamic]` pada *Label referensi*.
+3. **Pengangguran per Eks-Karesidenan (`H1-10`)**: Sumbu X = `Eks_Karesidenan`; Kolom = `TPT_Dasar` (`#94A3B8`), `TPT_Menengah` (`#D97706`), `TPT_Tinggi` (`#0072B2`); Garis = `Y1_TPT_Terdidik` (`#D55E00`). Urutkan menurun menurut `Y1_TPT_Terdidik` (Banyumas & Pekalongan di kiri).
+4. **Peta 4 Kelompok PAM - Spotlight (`H1-11`)**: Lokasi = `Lokasi_Peta` (untuk `Peta isian`) atau `Kode_BPS` + TopoJSON Jateng (untuk `Peta bentuk`); Legenda = `Label_Klaster_Singkat` (K1 `#0072B2`, K2 `#009E73`, K3 `#D97706`, K4 `#D55E00`); Tooltip = `Nama_Medoid_Rujukan`, `Y1_TPT_Terdidik`, `Rasio_Vokasi_SMK`, `Mahalanobis_MCD_D2`, `Outlier_Robust_MCD`.
+5. **Porsi Siswa SMK, SMA, & MA (`H1-12`)**: Sumbu Y = `Nama_KabKota` (saring Top 6 berdasarkan `Pangsa_Murid_MA` tertinggi: Kudus, Demak, Jepara, Pati, Rembang, Grobogan); Sumbu X = `Rasio_Vokasi_SMK` (`#D55E00`), `Pangsa_Murid_SMA` (`#0072B2`), `Pangsa_Murid_MA` (`#009E73`); Tooltip tampilkan `Rasio_Vokasi_Tanpa_MA` agar koreksi bias MA terlihat langsung.
+6. **Kuadran Pendidikan vs Serapan Kerja (`H1-13`)**: Detail = `Nama_KabKota`; X = `Quad_SI_Supply_Val`; Y = `Quad_SI_Demand_Val`; Legenda = `Label_Klaster_Singkat`; Ukuran = `KPI1_TPT_Terdidik_Avg`. Pasang garis konstan X = `39,14` dan Y = `40,16` (putus-putus abu tua).
+7. **Tren Pengangguran 2020-2025 (`H1-14`)**: Sumbu X = `Tahun`; Sumbu Y = `TPT_Menengah` (`#D97706`), `Y1_TPT_Terdidik` (`#D55E00`), `TPT_Tinggi` (`#0072B2`), `TPT_Umum` (`#0F172A`, dilengkapi titik rilis 2025 `4,41%` dari `Macro_2025_Snapshot`), `TPT_Dasar` (`#94A3B8` putus-putus).
+8. **Ringkasan & 5 Daerah Paling Rawan (`H1-15`)**: Gabungkan `Kartu (baru)` narasi `[Narrative_Page1_Insight]` di atas (`H = 115 px`) dan `Tabel` Top 5 `Y1_TPT_Terdidik` di bawah (`H = 230 px`: `Nama_KabKota`, `Klaster_ID`, `Y1_TPT_Terdidik`, `Rasio_Vokasi_SMK`, `Mahalanobis_MCD_D2` -> Brebes, Cilacap, Tegal, Pemalang, Banjarnegara).
 
----
+### 6.2 Halaman 2: `Faktor Pemicu & Simulasi Kebijakan` (Grid 2x3 Simetris)
 
-## 8. Pembagian Tugas Spesifik Tim (Selaras Rubrik Penyisihan vs Final)
+#### Tabel Koordinat Zona Aman Halaman 2 (`1900 x 1100 px`)
 
-| Anggota | Fokus Babak Penyisihan (s.d. 22 Nov 2026) | Fokus Babak Final Top 10 (1-19 Des 2026) | Output File / Artefak |
-| :--- | :--- | :--- | :--- |
-| **Azmi**<br>*(Data & Econometrics)* | Mengunduh data resmi BPS Jateng, *cleaning* & *feature engineering* 175 baris, uji *Robust MCD*, klasterisasi K-Means vs K-Medoids ($d=4$), regresi panel lengkap (CEM, FEM, TWFE, REM, Mundlak, Interaksi) dengan *Robust SE*, serta membuat `Master_Dataset_DAC_Jateng.xlsx` dan dokumentasi Jupyter Notebook. | Pendalaman uji ketahanan (*robustness checks*) tambahan dan penulisan bagian metodologi/hasil di template Paper Final. | - `Master_Dataset_DAC_Jateng.xlsx`<br>- `Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb`<br>- Dokumentasi teknis di `./artifacts/` |
-| **Jatni**<br>*(Power BI & UI/UX)* | Merancang layout 1900 x 1100 px (`.svg` ringan dari Figma), mulai membangun visual sejak Minggu 1, mengimplementasikan peta bebas masalah *Preview*, rumus DAX simulator ber-CI & ber-interaksi, menguji link *Publish to Web*, serta mengekspor `.pbix` dan `.pdf`. | Penyempurnaan interaktivitas untuk *live demo* di hadapan juri dan optimasi tampilan statis untuk post Instagram Juara Favorit (`@dataslayer.tup`). | - File `Dashboard_DAC_NamaTim.pbix` & `DAC_NamaTim.pdf`<br>- Link *Publish to Web* |
-| **Dzaky**<br>*(Domain, Copywriting & Paper)* | **Prioritas Penyisihan**: Merancang *in-canvas copywriting* (judul analitis, *callout* penjelasan kuadran & model di dalam dashboard, serta matriks rekomendasi kebijakan di Sheet 2) agar dashboard 100% *self-explanatory* tanpa paper. | **Prioritas Final**: Menuangkan modul analisis ke dalam template resmi Paper Final (`https://data-slayer.com/paper`) pada 1-7 Des 2026 dan menyusun dek presentasi final. | - Teks Narasi Kanvas & Matriks Kebijakan Sheet 2<br>- Paper Final (Babak Final) & PPT |
+| ID | Komponen Visual Halaman 2 | Jenis Visual Native | `X` | `Y` | `Lebar` | `Tinggi` |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **H2-01** | Judul & Subjudul Halaman 2 | `Sisip > Kotak teks` | `330` | `82` | `520` | `66` |
+| **H2-02** | Tombol Navigasi Halaman | `Navigator halaman` | `860` | `88` | `260` | `54` |
+| **H2-03** | Filter Kelompok (Default: `Klaster 4`) | `Pemotong` (*Drop-down*) | `1130` | `88` | `210` | `54` |
+| **H2-04** | Filter Daerah (Kab/Kota) | `Pemotong` (*Drop-down*) | `1350` | `88` | `195` | `54` |
+| **H2-05** | Lencana Contoh Kelompok (Medoid) | `Kartu (baru)` | `1555` | `88` | `180` | `54` |
+| **H2-06** | **(1,1)**: Faktor Paling Berpengaruh (`Beta_Standardized`) | `Bagan batang gugus` | `90` | `160` | `524` | `420` |
+| **H2-07** | **(1,2)**: Dampak Tambah Siswa SMK di Daerah Non-Tani | `Bagan garis` + Area CI 95% | `628` | `160` | `524` | `420` |
+| **H2-08** | **(1,3)**: Perbandingan Daerah vs Medoid vs Jateng | `Bagan batang gugus` | `1166` | `160` | `524` | `420` |
+| **H2-09a** | **(2,1a)** Slider 1: Tambah Lama Sekolah (`RLS`, -0,5 s.d. +2,0 thn) | `Pemotong` (`Nilai tunggal`) | `90` | `594` | `484` | `130` |
+| **H2-09b** | **(2,1b)** Slider 2: Anak Sekolah 16-18 Thn (`APS`, -5 s.d. +15 pp) | `Pemotong` (`Nilai tunggal`) | `90` | `736` | `484` | `130` |
+| **H2-09c** | **(2,1c)** Slider 3: Atur Ulang Porsi SMK (`Vokasi`, -15 s.d. +15 pp) | `Pemotong` (`Nilai tunggal`) | `90` | `878` | `484` | `130` |
+| **H2-10** | **(2,2)**: Perkiraan Pengangguran Setelah Kebijakan + CI 95% | `Kartu (baru)` + Batang Kontribusi | `589` | `594` | `484` | `414` |
+| **H2-11** | **(2,3)**: Langkah Aksi Disdik Provinsi & Disnaker/Bappeda | 2 `Kartu (baru)` bertumpuk | `1088` | `594` | `484` | `414` |
+
+#### Resep Field Drag-and-Drop Halaman 2:
+1. **Filter Default Fokus Zona Rawan (`H2-03` s.d. `H2-05`)**: Setel nilai awal `fKlaster` ke **`Klaster 4: Zona Rawan Kerja`** (12 kabupaten, Medoid **`Kab. Purbalingga`**) agar halaman langsung menampilkan kasus prioritas utama saat dibuka juri.
+2. **Faktor Paling Berpengaruh (`H2-06`)**: Filter visual ke `Model_ID = "REM_Time_Clustered_Utama"` dan `Is_Predictor = TRUE`. Sumbu Y = `Label_Tampilan`; Sumbu X = `Beta_Standardized` (warna kondisional: hijau `#009E73` jika menurunkan signifikan, oranye-merah `#D55E00` jika menaikkan signifikan, abu `#94A3B8` jika belum nyata); Label data kustom = `Beta_Koefisien` + bintang signifikansi (`RLS = -1,772***`, `Non-Tani = +0,087***`, `SMK = +0,080**`). Tambahkan catatan kaki ringkas: `R2 Total 48,7% · Antardaerah 49,9% · Tahunan 46,2% (Chow p < 0,001 & Hausman p = 0,62)`.
+3. **Kurva Moderasi SMK x Non-Tani (`H2-07`)**: Visualisasikan kurva efek marjinal `+1% SMK` pada rentang pekerja non-pertanian `55%-98%` (`P10: +0,014` -> `P25: +0,047` -> `P50: +0,082` -> `P75: +0,121` -> `P90: +0,165`, uji interaksi `p = 0,034`) beserta garis penanda posisi daerah/kelompok yang sedang dipilih.
+4. **Perbandingan Daerah vs Medoid vs Jateng (`H2-08`)**: Bandingkan 6 indikator kunci (`Y1_TPT_Terdidik`, `SI_Supply`, `SI_Demand`, `Rasio_Vokasi_SMK`, `Share_Modern_Sector`, `Wage_to_UMK_Pct`) untuk **Pilihan** (`#0072B2`), **Medoid Kelompok** (`#009E73`), dan **Rata-rata Jateng** (`#64748B`).
+5. **3 Tuas Kebijakan Pendidikan (`H2-09a/b/c`)**: Gunakan 3 visual `Pemotong` klasik bergaya **`Nilai tunggal`** (`Single value`): `Slider_Delta_RLS`, `Slider_Delta_APS`, dan `Slider_Delta_Vokasi`. Sertakan catatan ruang lingkup: faktor struktur ekonomi (pekerja non-tani dan PDRB) dijaga tetap sebagai kondisi dasar daerah.
+6. **Perkiraan Setelah Kebijakan (`H2-10`)**: Tampilkan `Kondisi Saat Ini` (`8,52%` untuk K4), `Perkiraan Setelah Kebijakan`, `Perubahan Bersih (poin)`, dan `Kisaran Hasil 95%` dari matriks kovarians eksak `3x3`, ditambah rincian sumbangan masing-masing tuas (RLS, APS, SMK).
+7. **Langkah Aksi Pemprov & Pemkab/Pemkot (`H2-11`)**: Dua kartu bertumpuk: Atas (`Policy_Rekomendasi_Disdik` untuk Dinas Pendidikan & Kebudayaan Prov. Jateng), Bawah (`Policy_Rekomendasi_Disnaker` untuk Dinas Tenaga Kerja & Bappeda Kab/Kota).
 
 ---
 
-## 9. Timeline Pengerjaan dan Milestone Mingguan
+## 7. Sinkronisasi Slicer & Interaksi Visual Power BI
 
-- **Minggu 1 (25 Oktober - 1 November 2026): Data Feasibility Gate, Pendaftaran Batch 1 & Fondasi Desain**
-  - **Azmi**: Menyelesaikan pengunduhan data resmi BPS Jawa Tengah, *cleaning*, pemodelan klaster & regresi panel, serta menghasilkan `Master_Dataset_DAC_Jateng.xlsx` siap pakai.
-  - **Jatni**: Tes fitur *Publish to Web* pada akun Microsoft 365 kampus, menyiapkan *wireframe* Figma (`.svg`), dan memilih visual peta (*Azure Maps* / *Deneb*).
-  - **Dzaky**: Menyusun struktur narasi di dalam kanvas (*in-canvas storytelling*) dan pendaftaran tim pada Batch 1 (Rp30.000, sebelum 8 November 2026).
-- **Minggu 2 (2 - 8 November 2026): Konstruksi Penuh Halaman 1 Power BI**
-  - **Jatni**: Membangun Halaman 1 Power BI (4 KPI dengan *sparkline* *pooled*, Peta Klaster 35 Kab/Kota, Kuadran Supply-Demand Modal Manusia, dan grafik perbandingan TPT per Eks-Karesidenan).
-  - **Dzaky & Azmi**: Mengisi tabel matriks rekomendasi kebijakan spesifik per klaster berdasarkan profil empiris *Medoid* yang ditemukan dari data.
-- **Minggu 3 (9 - 15 November 2026): Konstruksi Halaman 2 & Simulator DAX Ber-Interaksi**
-  - **Jatni & Azmi**: Membangun Halaman 2 Power BI (Grafik Efek Koefisien Panel & Efek Marjinal, *Benchmarking* terhadap Medoid, dan *What-If Simulator* dengan suku interaksi $\hat{\gamma}$ serta rentang CI 95% dalam satuan `pp`).
-  - **Dzaky**: Memoles seluruh teks anotasi di Halaman 1 dan Halaman 2 agar memenuhi bobot Kesesuaian Tema & Informasi (30%) dan Analisis Data (40%).
-- **Minggu 4 (16 - 21 November 2026): Audit Aksesibilitas Juri & Submisi Babak Penyisihan**
-  - **Seluruh Tim**: Uji buka `.pbix` di perangkat lain, pastikan `DAC_NamaTim.pdf` tajam dan terbaca utuh (termasuk untuk penilaian Juara Favorit di Instagram `@dataslayer.tup`), sertakan `README_Akses_Juri.txt` (berisi link *Publish to Web*), kemas dalam `DAC_NamaTim.zip` (< 100 MB), dan unggah maksimal **21 November 2026**.
-- **Babak Final (1 - 19 Desember 2026): Penulisan Paper Final & Presentasi Top 10**
-  - **1 - 7 Desember 2026**: Penyusunan dan pengumpulan Paper Analisis menggunakan template resmi `https://data-slayer.com/paper`.
-  - **8 - 19 Desember 2026**: Persiapan dek presentasi dan simulasi tanya jawab final.
+1. **Sinkronisasi Slicer**: Aktifkan **Lihat > Sinkronkan pemotong**. Sinkronkan `Dim_Tahun` lintas halaman bila diperlukan, namun biarkan filter `Nama_KabKota` di Halaman 2 lokal pada Halaman 2 agar Peta Halaman 1 selalu utuh 35 kabupaten/kota saat kembali.
+2. **Mode *Cross-Filtering* Penuh**: Buka **File > Opsi > File Saat Ini > Pengaturan laporan** -> centang **Ubah interaksi default visual dari penyorotan silang menjadi pemfilteran silang** agar klik kabupaten di Peta langsung memfilter penuh 4 kartu KPI, tren, dan ringkasan.
 
 ---
 
-## 10. Checklist Kepatuhan Teknis (Anti-Diskualifikasi)
+## 8. Checklist Kepatuhan Submisi (Anti-Diskualifikasi Guidebook Hal. 5-6)
 
-- [ ] **Ukuran Kanvas Presisi**: Pengaturan *Canvas Settings* pada kedua halaman Power BI bernilai tepat **1900 x 1100 piksel**.
-- [ ] **Jumlah Halaman**: Tepat **2 Halaman utama** terhubung tombol navigasi (halaman *Custom Tooltip* berstatus *Hidden*).
-- [ ] **Watermark Resmi**: Watermark dari `https://data-slayer.com/watermark` terpasang di kedua halaman sesuai ketentuan panitia.
-- [ ] **Surat Orisinalitas Karya**: Surat orisinalitas (`https://data-slayer.com/orisinalitas`) telah diisi dan ditandatangani (wajib, tanpa lampiran ini berisiko diskualifikasi).
-- [ ] **Jaminan Aksesibilitas Dewan Juri (Mitigasi Diskualifikasi Hal. 5)**: File tunggal `.pbix` (bukan folder `.pbip`) menggunakan *Import Mode* mandiri, menghindari jebakan *Preview Feature* yang mati default, didampingi ekspor visual `DAC_NamaTim.pdf` beresolusi tinggi serta tautan **Publish to Web** di dalam `README_Akses_Juri.txt`.
-- [ ] **Kelengkapan Submisi Penyisihan**: Mengunggah `DAC_NamaTim.zip` (< 100 MB, berisi file dashboard + dataset Excel) dan `DAC_NamaTim.pdf` sesuai ketentuan halaman 5-6 Guidebook.
+- [x] **Reproduksi Analisis dari Nol**: [Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb](Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb) mereproduksi seluruh pipeline dari raw JSON BPS dengan `assert` lolos 100%.
+- [x] **Dataset Bersih 6 Sheet**: [Master_Dataset_DAC_Jateng.xlsx](Master_Dataset_DAC_Jateng.xlsx) bebas `X6`, bebas `R2` negatif, TPT jenjang 2025 bersih `NaN`, metadata bersih (`Author/Creator = azmi`).
+- [x] **Prototipe 1900 x 1100 Terverifikasi**: [Prototype_Dashboard_DAC_Jateng.html](Prototype_Dashboard_DAC_Jateng.html) lolos uji klik interaktif dan uji visual tanpa tumpang-tindih label.
+- [ ] **Sinkronisasi Backend & Visual Native `.pbix`**: Refresh [Dashboard_DAC_Jateng.pbix](Dashboard_DAC_Jateng.pbix) ke Excel terbaru, bangun visual Halaman 1 & Halaman 2 sesuai koordinat Zona Aman Bagian 6, dan pasang `Watermark_Presisi_1900x1100.png` (`Pas`, Transparansi `0%`).
+- [ ] **Publikasi & Paket Submisi Final**: Uji tautan *Publish to Web* di jendela *Incognito*, ekspor `DAC_NamaTim.pdf`, lengkapi **Surat Orisinalitas Karya**, dan bungkus `.pbix` + `.xlsx` + `README_Akses_Juri.txt` ke `DAC_NamaTim.zip` (< 100 MB).

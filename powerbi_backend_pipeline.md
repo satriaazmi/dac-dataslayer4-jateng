@@ -1,6 +1,12 @@
 # Pipeline Arsitektur Backend Microsoft Power BI - DAC Data Slayer 4.0 (Sub-Tema 4 Jawa Tengah)
 
-Dokumen ini merinci langkah-langkah teknis (*step-by-step pipeline*) penyiapan *backend* **Microsoft Power BI Desktop** yang menyelaraskan spesifikasi [PRD_DAC_DataSlayer4.md](file:///C:/Users/ASUS/.gemini/antigravity/brain/7b7f5d1c-bac7-47cf-ae6b-ce139a3e1a0b/PRD_DAC_DataSlayer4.md), output ekonometrika pada [Notebook_Analisis_Panel_Klaster_DAC_Jateng (1).ipynb](file:///D:/DATA%20SLAYER/Notebook_Analisis_Panel_Klaster_DAC_Jateng%20(1).ipynb), serta struktur riil [Master_Dataset_DAC_Jateng.xlsx](file:///D:/DATA%20SLAYER/Master_Dataset_DAC_Jateng.xlsx).
+Dokumen ini merinci langkah-langkah teknis (*step-by-step pipeline*) penyiapan *backend* **Microsoft Power BI Desktop** yang menyelaraskan spesifikasi [PRD_DAC_DataSlayer4.md](PRD_DAC_DataSlayer4.md), output ekonometrika pada [Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb](Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb), serta struktur riil [Master_Dataset_DAC_Jateng.xlsx](Master_Dataset_DAC_Jateng.xlsx).
+
+> [!IMPORTANT]
+> **Pembaruan Sinkronisasi Dataset Bersih (Wajib Saat Refresh `Dashboard_DAC_Jateng.pbix`)**:
+> 1. **Skema Kolom Bersih (Tanpa `X6`)**: `Fact_Panel_Jateng` kini memiliki **70 kolom** (tanpa `TK_Industri`, `Unit_Industri`, `Ln_TK_Industri`), `Dim_Klaster_KabKota` memiliki **41 kolom** (PAM `k = 4` bersih dengan Medoid `Kota Surakarta`, `Kab. Semarang`, `Kab. Jepara`, `Kab. Purbalingga`, plus kolom eksplisit `u_i_REM`), `Model_Coefficients` memiliki **61 baris x 17 kolom**, dan `Macro_2025_Snapshot` memiliki **56 kolom** (TPT jenjang 2025 bersih `NaN`). Hapus referensi kolom `TK_Industri` / `Ln_TK_Industri` pada langkah *Changed Type* di Power Query jika muncul peringatan saat *Refresh*.
+> 2. **ID Model Utama Baru**: Gunakan `Model_Coefficients[Model_ID] = "REM_Time_Clustered_Utama"` untuk model utama dan `"REM_Time_Interaksi_Moderasi"` untuk kurva moderasi (seluruh 6 model di Excel kini memakai konvensi `R2` Stata `xtreg, fe` + `R2_LSDV_Inclusive`).
+> 3. **Simulator 3 Tuas Pendidikan Murni**: Di kanvas Halaman 2, tampilkan hanya 3 slider pendidikan (`Slider_Delta_RLS`, `Slider_Delta_APS`, `Slider_Delta_Vokasi`; nonaktifkan `Slider_Delta_Modern`) dan pakai matriks kovarians eksak `3x3` pada `[RLS, APS_16_18, Rasio_Vokasi_SMK]` (`[[0.28991827, -0.00252985, 0.00000460], [-0.00252985, 0.00088688, -0.00052100], [0.00000460, -0.00052100, 0.00141962]]`) untuk CI 95%.
 
 ---
 
