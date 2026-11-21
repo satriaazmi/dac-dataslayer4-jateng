@@ -15,13 +15,12 @@ Dokumen ini adalah acuan wajib bagi AI agent lain (Claude, Codex, Gemini, Cursor
   2. Notebook reproduksi penuh dari nol ([Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb](Notebook_Analisis_Panel_Klaster_DAC_Jateng.ipynb)) berisi 10 sel dengan `assert` ketat (menghasilkan `Master_Dataset_DAC_Jateng.xlsx` langsung dari raw JSON BPS).
   3. Dataset final bersih 6 *sheet* ([Master_Dataset_DAC_Jateng.xlsx](Master_Dataset_DAC_Jateng.xlsx)) sudah tervalidasi dengan metadata bersih (`Author = azmi`, `Creator = azmi`).
   4. Prototipe HTML interaktif 1900 x 1100 px ([Prototype_Dashboard_DAC_Jateng.html](Prototype_Dashboard_DAC_Jateng.html)) sudah 100% sinkron dengan PAM `k = 4` bersih, model tunggal `REM + Time Dummies`, bahasa non-teknis, dan lolos uji klik Playwright (`0` console error, `0` em dash, `0` tumpang-tindih label).
-  5. File Power BI distandarisasi ke **`Dashboard_DAC_Jateng.pbix`** (versi `.pbip` lama diarsipkan lokal di `artifacts/pbip_archive/` yang masuk `.gitignore`).
+  5. File Power BI distandarisasi ke **`Dashboard_DAC_Jateng.pbix`** (versi `.pbip` lama diarsipkan lokal di `artifacts/pbip_archive/` yang masuk `.gitignore`) dan **backend DataModel-nya sudah disinkronkan serta di-refresh penuh** terhadap `Master_Dataset_DAC_Jateng.xlsx` bersih (`PAM k = 4`, `REM_Time_Clustered_Utama`, 3 tuas pendidikan + kovarians 3x3, `Pangsa_Murid_SMA`, `u_i_REM`, lolos verifikasi live DAX 0 error).
   6. PRD final terpadu ([PRD_DAC_DataSlayer4.md](PRD_DAC_DataSlayer4.md)) sudah menggabungkan metodologi bersih + layout 2x3 spotlight + koordinat Zona Aman Watermark (`1900 x 1100 px`) + kamus ikon UI Power BI Bahasa Indonesia + resep drag-and-drop.
-- **Status Belum Selesai (Eksekusi Power BI Desktop oleh Tim / Jatni)**:
-  1. Refresh sumber data di `Dashboard_DAC_Jateng.pbix` agar DataModel menarik `Master_Dataset_DAC_Jateng.xlsx` versi bersih terbaru (DataModel biner saat ini masih menyimpan snapshot sebelum pembersihan `X6`).
-  2. Pembaruan filter DAX di `.pbix`: kunci `Model_ID = "REM_Time_Clustered_Utama"`, gunakan 3 slider pendidikan saja (`RLS`, `APS_16_18`, `Rasio_Vokasi_SMK`) dengan kovarians eksak `3x3`, dan nonaktifkan `Slider_Delta_Modern`.
-  3. Pembangunan 100% Visualisasi Native Power BI pada Halaman 1 & Halaman 2 di `Dashboard_DAC_Jateng.pbix` sesuai tabel koordinat Zona Aman di `PRD_DAC_DataSlayer4.md` Bagian 6 + pasang `Watermark_Presisi_1900x1100.png` (`Pas`, Transparansi `0%`).
-  4. *Publish to Web* (verifikasi di jendela Incognito), ekspor `DAC_NamaTim.pdf`, siapkan `README_Akses_Juri.txt`, Surat Orisinalitas Karya, dan `DAC_NamaTim.zip` (< 100 MB).
+- **Status Belum Selesai (Eksekusi Frontend Power BI Desktop oleh Tim / Jatni)**:
+  1. Pembangunan 100% Visualisasi Native Power BI pada Halaman 1 & Halaman 2 di `Dashboard_DAC_Jateng.pbix` sesuai tabel koordinat Zona Aman di `PRD_DAC_DataSlayer4.md` Bagian 6 + pasang `Watermark_Presisi_1900x1100.png` (`Pas`, Transparansi `0%`).
+  2. Jika suatu saat perlu refresh ulang di laptop lain, cukup ubah path lokal di **Pengaturan sumber data** ke `Master_Dataset_DAC_Jateng.xlsx` (skema kolom & DAX sudah bersih 100%).
+  3. *Publish to Web* (verifikasi di jendela Incognito), ekspor `DAC_NamaTim.pdf`, siapkan `README_Akses_Juri.txt`, Surat Orisinalitas Karya, dan `DAC_NamaTim.zip` (< 100 MB).
 
 ---
 
