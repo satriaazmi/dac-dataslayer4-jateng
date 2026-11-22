@@ -79,8 +79,8 @@ Dokumen ini adalah acuan wajib bagi AI agent lain (Claude, Codex, Gemini, Cursor
   - Baris 3 (3 Kolom Setara, `Y = 654..1008`, `X = 90..1572`): Kiri = Kuadran Kesiapan Pendidikan vs Serapan Kerja | Tengah = Tren Pengangguran 2020-2025 | Kanan = Ringkasan Utama & Top 5 Daerah Paling Rawan.
 - **Halaman 2 (`Faktor Pemicu & Simulasi Kebijakan`)**:
   - Default filter: `Klaster 4: Zona Rawan Kerja` (12 kabupaten, Medoid `Kab. Purbalingga`).
-  - Baris 1 (`Y = 160..580`, `X = 90..1690`): Faktor Paling Berpengaruh (`Beta_Standardized` + label `Beta` asli) | Kurva Moderasi SMK x Non-Tani (`p = 0,034`) | Perbandingan Daerah vs Medoid Kelompok vs Jateng.
-  - Baris 2 (`Y = 594..1008`, `X = 90..1572`): 3 Tuas Pendidikan (RLS, APS, SMK) | Perkiraan Pengangguran + CI 95% + Kontribusi Tuas | Langkah Aksi Disdik Provinsi & Disnaker/Bappeda Kab/Kota.
+  - Baris 1 (`Y = 160..580`, `X = 90..1690`): Faktor Paling Berpengaruh (`Beta_Standardized` + label `Beta` asli + catatan interaksi SMK x Non-Tani `p = 0,034`) | Peta Urgensi: Pengangguran vs Arah Tren 2020-2024 (`Y1_TPT_Terdidik` vs `Slope_TPT_Terdidik`) | Perbandingan Daerah vs Medoid Kelompok vs Jateng.
+  - Baris 2 (`Y = 594..1008`, `X = 90..1572`): 3 Tuas Pendidikan (RLS, APS, SMK) | Perkiraan Pengangguran + CI 95% + Kontribusi Tuas | Langkah Aksi Terukur (Strip Target RLS/SMK/UMK + 2 Kartu Poin Aksi Disdik & Disnaker + Footer Fokus & Rujukan).
 - **Zona Aman Watermark**: Hindari garis pink atas (`Y 35..74`), garis pink bawah (`Y 1020..1058`), garis kiri (`X 10..79`), sudut kanan-bawah (`X >= 1580, Y >= 850`), dan emblem Data Slayer kanan-tengah (`X 1700..1862, Y 352..616`).
 
 ---
