@@ -10,6 +10,15 @@ artifacts/Prototoype Team/
 artifacts/pbip_archive/
 Prototoype Team/
 
+# Competition submission bundles & administrative documents (kept locally only)
+DAC_BigDonss/
+DAC_BigDonss.pdf
+DAC_BigDonss.zip
+DAC_BigDonss_PERNYATAAN ORISINALITAS KARYA.pdf
+PERNYATAAN ORISINALITAS KARYA.docx
+GUIDEBOOK DAC.pdf
+steppowerbi.pdf
+
 # Python / Jupyter / Office temporary files
 .ipynb_checkpoints/
 __pycache__/
